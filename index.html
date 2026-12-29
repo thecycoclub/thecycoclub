@@ -444,6 +444,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 @media(prefers-reduced-motion:reduce){.fgi img{transition:none}}
 .regcnt{margin:14px 0;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,211,107,.45);animation:rcpop .6s ease-out}.regcnt .t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.regcnt .t b{font:800 clamp(36px,7vw,50px)/1 Montserrat,sans-serif;color:#ffd36b}.regcnt .t span{font-weight:700;color:#fff}.regcnt .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.regcnt .cs div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px;text-align:center;color:#fff}.regcnt .cs b{display:block;font:800 22px/1.1 Montserrat,sans-serif;color:#7fe3ff}.regcnt .cs small{font-size:12px;opacity:.85}.regcnt .go2{margin-top:8px;font-size:13px;color:#ffd36b;font-weight:700}#homeReg{max-width:1100px;margin:0 auto;padding:0 16px}#homeReg .regcnt{cursor:pointer}@keyframes rcpop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 #v-power-team .panel.adminOnly,#v-events .panel.adminOnly,#v-fame .panel.adminOnly,#v-challenges .panel.adminOnly,#reg .photo{display:none!important}#ptSub textarea{width:100%;font:inherit;border-radius:10px;padding:10px;box-sizing:border-box}
+.fidp{margin:14px 0}.fidq{width:100%;max-width:420px}.fidr{margin-top:10px;display:grid;gap:6px}.fidr div{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08)}.fidr b{font:800 16px Montserrat,sans-serif;color:#ffd36b;min-width:82px}
 </style>
 <style>body:not(.rclosed) .rc-shut,body.rclosed .rc-open{display:none!important}.sbtn.shut{background:rgba(255,255,255,.1)!important;color:#c9d0f5!important;border:1px solid rgba(255,255,255,.3);box-shadow:none!important;cursor:not-allowed}</style>
 </head>
@@ -635,6 +636,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
   <div id="psSoon" class="soonbox" hidden><div class="big" aria-hidden="true">🚀</div><span class="cb">COMING SOON</span><h3>Activity Logging Starts 1 January 2027</h3><p>Posting your daily activity opens on <b>1 January 2027</b>. Until then, please complete your registration so your Member ID is ready.</p><p class="cd" id="psCd"></p><a class="sbtn go" href="#join">Join The Club</a></div>
   <div id="psWrap">
   <div class="postgo">
+    <div class="panel fidp" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name to see your permanent Member ID. You'll need it to post activities from 1 January.</p><input class="fidq" placeholder="Type your name, e.g. Mitesh" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
     <div class="rulebox" role="note"><b>Post your activity on the same day.</b><span>One activity counts per day · minimum 20 minutes · photo proof is compulsory.</span></div>
     <a class="sbtn go pgbtn" id="pgBtn" href="https://forms.gle/PmSK6XvqL2g3J3aA6" target="_blank" rel="noopener">Post Today's Activity</a>
     <div class="pgmsg" id="pgMsg" hidden role="status">🚀 <b>Activity posting starts on 1 January 2027.</b> Your posts will be accepted from that day. Until then, please complete your registration so your Member ID is ready.</div>
@@ -860,6 +862,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
     <div><span class="spd" style="background:#ec4f1f">MEMBER REGISTRATION</span>
     <h2>Register With The Cyc 'O' Club</h2>
     <div id="regCnt"></div>
+    <div class="panel fidp" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name to see your permanent Member ID. You'll need it to post activities from 1 January.</p><input class="fidq" placeholder="Type your name, e.g. Mitesh" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
     <p><span class="rc-open"><b>Existing members:</b> register once before <b>12 midnight tonight (28 December)</b> for our club database and get your permanent Member ID. <b>Member IDs are allotted first come, first served</b>, so register now!</span><span class="rc-shut"><b>Existing members:</b> registration <b>closed on 28 December 2026</b>. No new entries are being accepted.</span><br><b>New members:</b> ask the founders for your <b>New Member Code</b> first, then use the <b>New Member</b> form. Pay the <b>₹500 admission fee to your city coordinator</b>. Your Member ID is given after the payment is confirmed and the founders approve you.</p>
     <p class="rcd" id="rcDays"></p>
     <div class="row"><a class="sbtn go rc-open" href="https://forms.gle/uhBxn5r3PmYeGEe47" target="_blank" rel="noopener">Existing Member – Register</a><span class="sbtn shut rc-shut" aria-disabled="true">Existing Member – Closed</span><a class="sbtn go" style="background:linear-gradient(90deg,#ffd36b,#ff8a3d);color:#1a1033" href="https://forms.gle/dCc5Wys3TxKZDpFAA" target="_blank" rel="noopener">New Member – Join</a><a class="sbtn" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)" href="#explore">Read The Club Rules</a></div><p class="rcr">📌 Club rule: aim for <b>12 activities every month</b>. Members who complete fewer than <b>72 activities in a 6-month term</b> lose their membership.</p></div>
@@ -1600,6 +1603,13 @@ const m=document.getElementById('psMsg');if(errs.length){m.textContent='Please a
 const txt=`*Power Team Submission · The Cyc 'O' Club*\nName: ${g('psName')}${g('psId')?'\nMember ID: '+g('psId').toUpperCase():''}\nCity: ${c.value}\nRole: ${g('psRole')}\nWill handle: ${g('psWork')}${g('psAbout')?'\nAbout: '+g('psAbout'):''}\nWhatsApp: ${ph}`;
 m.textContent='WhatsApp is opening. Tap send. The founders will ask you for your photo.';
 const a=document.createElement('a');a.href='https://wa.me/917801041633?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}})();
+
+(function(){let L=null;const load=()=>L?Promise.resolve(L):fetch('memberids.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>L=Array.isArray(j)?j:[]).catch(()=>L=[]);
+const E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.fidp').forEach(p=>{const q=p.querySelector('.fidq'),r=p.querySelector('.fidr');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<3){r.innerHTML=v?'<p class="note">Type at least 3 letters.</p>':'';return}
+load().then(l=>{const m=l.filter(x=>(x[1]+' '+x[0]).toLowerCase().includes(v)).slice(0,15);
+r.innerHTML=m.length?m.map(x=>`<div><b>${E(x[0])}</b><span>${E(x[1])} · ${E(x[2])}</span></div>`).join(''):'<p class="note">No match. Registered after 28 Dec, or a new member awaiting approval? Your ID will be added soon. Otherwise message the founders on WhatsApp.</p>'})})})})();
 </script>
 </body>
 </html>
