@@ -859,13 +859,13 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 <!-- JOIN THE CLUB -->
 <section class="view band" id="v-join"><div class="in">
   <h2 class="c">Join The Club</h2>
-  <p class="sub rc-open">Existing member registration is open again till 31 December, 12 midnight.</p><p class="sub rc-shut">New members can join any time with a New Member Code.</p>
+  <p class="sub rc-open">Existing member registration is open again, only till 12 midnight tonight (29 December).</p><p class="sub rc-shut">New members can join any time with a New Member Code.</p>
   <div id="regcta" class="regcta joincta"><div class="in rc">
     <div><span class="spd" style="background:#ec4f1f">MEMBER REGISTRATION</span>
     <h2>Register With The Cyc 'O' Club</h2>
     <div id="regCnt"></div>
     <div class="panel fidp" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name (or the last 4 digits of your WhatsApp number) to see your permanent Member ID. You'll need it to post activities from 1 January.</p><input class="fidq" placeholder="Your name or last 4 digits of WhatsApp" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
-    <p><span class="rc-open"><b>Existing members:</b> register once before <b>12 midnight on 31 December</b> for our club database and get your permanent Member ID. <b>Member IDs are allotted first come, first served</b>, so register now!</span><span class="rc-shut"><b>Existing members:</b> registration <b>closed on 31 December 2026</b>. No new entries are being accepted.</span><br><b>New members:</b> ask the founders for your <b>New Member Code</b> first, then use the <b>New Member</b> form. Pay the <b>₹500 admission fee to your city coordinator</b>. Your Member ID is given after the payment is confirmed and the founders approve you.</p>
+    <p><span class="rc-open"><b>Existing members:</b> register once before <b>12 midnight tonight (29 December)</b> for our club database and get your permanent Member ID. <b>Member IDs are allotted first come, first served</b>, so register now!</span><span class="rc-shut"><b>Existing members:</b> registration <b>closed on 29 December 2026</b>. No new entries are being accepted.</span><br><b>New members:</b> ask the founders for your <b>New Member Code</b> first, then use the <b>New Member</b> form. Pay the <b>₹500 admission fee to your city coordinator</b>. Your Member ID is given after the payment is confirmed and the founders approve you.</p>
     <p class="rcd" id="rcDays"></p>
     <div class="row"><a class="sbtn go rc-open" href="https://forms.gle/uhBxn5r3PmYeGEe47" target="_blank" rel="noopener">Existing Member – Register</a><span class="sbtn shut rc-shut" aria-disabled="true">Existing Member – Closed</span><a class="sbtn go" style="background:linear-gradient(90deg,#ffd36b,#ff8a3d);color:#1a1033" href="https://forms.gle/dCc5Wys3TxKZDpFAA" target="_blank" rel="noopener">New Member – Join</a><a class="sbtn" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)" href="#explore">Read The Club Rules</a></div><p class="rcr">📌 Club rule: aim for <b>12 activities every month</b>. Members who complete fewer than <b>72 activities in a 6-month term</b> lose their membership.</p></div>
     <ol class="rcs"><li><b>Open the right form</b><span class="rc-open">Existing members tap <b>Existing Member – Register</b>. </span>New members get a code from the founders and tap <b>New Member – Join</b>.</li><li><b>Fill in your details</b>City, name, date of birth, WhatsApp number, blood group and a clear photo.</li><li><b>Get your Permanent Member ID</b>You'll receive a permanent Member ID, e.g. VJA-012. IDs are allotted on a <b>first come, first served</b> basis: the earlier you register, the lower your number. It stays yours for good and is used for all future club communication, activity posts, challenges and every other purpose. Existing members receive theirs before 1 January; new members after approval.</li></ol>
@@ -875,7 +875,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 <!-- EXISTING MEMBER REGISTRATION -->
 <section class="view band" id="v-existing"><div class="in" style="max-width:760px">
   <h2 class="c">Existing Member Registration</h2>
-  <p class="sub rc-shut">Registration closed on 31 December 2026. No new entries are being accepted.</p>
+  <p class="sub rc-shut">Registration closed on 29 December 2026. No new entries are being accepted.</p>
   <p class="sub rc-open">Dear members, we're building our club database. Every existing member registers again once, so we have your latest details and photo, and you get your Member ID.</p>
   <div class="chc2 rc-open" style="--k:#2f7fd6"><span class="cb">ALREADY A MEMBER</span><h3>Register Again</h3><p>Keep these ready: your city, full name, father's or spouse's name, gender, date of birth, WhatsApp number, blood group, Strava profile link and a clear photo of yourself (under 1 MB). In the form, choose <b>Existing member</b>.</p><div id="regOldBox"></div></div>
   <div class="join rc-open" style="grid-template-columns:minmax(0,1fr);margin-top:18px">
@@ -1070,8 +1070,8 @@ const CITIES=[{n:'Vijayawada',p:'VJA',k:'var(--o)',img:'img/city-vja.jpg'},{n:'H
 const ACTS=['Cycling','Running','Walking','Zumba / Dance fitness','Yoga','Gym','Badminton','Box cricket','Hiking / Trekking','Pickleball','Self-defence','Other'];
 const FIELDS=['name','fatherName','city','area','dob','gender','mobile','whatsapp','email','bloodGroup','emergencyName','emergencyPhone','joined','strava','admissionFee','admissionDate','admissionNote','fee27','fee27Date','fee27Note','status'];
 const IG_DEFAULT='https://www.instagram.com/the_cyc_o_club/',FB_DEFAULT='https://www.facebook.com/share/g/1A9ph7qg3t/';
-/* existing-member registration closes at 12 midnight IST, night of 31 Dec 2026 (late registration) */
-const REG_CLOSE=Date.parse('2027-01-01T00:00:00+05:30');const regClosed=()=>Date.now()>=REG_CLOSE;
+/* existing-member registration closes at 12 midnight IST, night of 29 Dec 2026 (late registration) */
+const REG_CLOSE=Date.parse('2026-12-30T00:00:00+05:30');const regClosed=()=>Date.now()>=REG_CLOSE;
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1139,7 +1139,7 @@ function renderSocial(){const ig=okUrl(settings.instagram)?settings.instagram:IG
  const preLive=today()<'2027-01-01';
  $('#regNewBox').innerHTML=preLive?'<span class="note"><b>New member registration opens on 1 January 2027.</b> Until then we are registering our existing members only.</span>':rbtn(nf,'Register As A New Member');
  const np=$('#newPath');if(np){np.classList.toggle('off',preLive);$('#newPathS').textContent=preLive?'New member registration opens on 1 January 2027. You can read the club rules now.':'Read the club rules, accept them, then start your registration.';$('#newPathE').textContent=preLive?'Opens 1 Jan · Read the rules →':'Explore & Join →'}
- const rc=$('#regcta');if(rc){$('#rcDays').textContent=regClosed()?'EXISTING MEMBER REGISTRATION IS CLOSED':'LATE REGISTRATION OPEN: CLOSES 31 DECEMBER AT 12 MIDNIGHT'}$('#regOldBox').innerHTML=regClosed()?'':rbtn(of,'Re-Register As An Existing Member')}
+ const rc=$('#regcta');if(rc){$('#rcDays').textContent=regClosed()?'EXISTING MEMBER REGISTRATION IS CLOSED':'LATE REGISTRATION OPEN: CLOSES TONIGHT AT 12 MIDNIGHT'}$('#regOldBox').innerHTML=regClosed()?'':rbtn(of,'Re-Register As An Existing Member')}
 
 /* power team */
 function renderPower(){const y=+$('#ptYear').value;$('#ptTitle').textContent='Power Team '+y;const list=power.filter(p=>+p.year===y);
@@ -1596,7 +1596,7 @@ renderCoords();renderContact();renderUpcoming();if(today()>='2027-01-01')documen
 (function(){fetch('reg.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.total!=='number'||j.total<1)return;const c=j.cities||{},n=k=>Math.max(0,parseInt(c[k])||0);
 const box=x=>`<div class="regcnt" role="status"><div class="t"><b>${j.total}</b><span>members have registered so far 🎉</span></div><div class="cs"><div><b>${n('Vijayawada')}</b><small>Vijayawada</small></div><div><b>${n('Hyderabad')}</b><small>Hyderabad</small></div><div><b>${n('Guntur')}</b><small>Guntur</small></div></div>${x}</div>`;
 const a=document.getElementById('regCnt');if(a)a.innerHTML=box('<div class="go2"><span class="rc-open">Haven\'t registered yet? Tap your form below 👇</span><span class="rc-shut">Existing member registration is closed</span></div>');
-const h=document.getElementById('homeReg');if(h){h.innerHTML=box('<div class="go2"><span class="rc-open">Registration is open again till 31 December, 12 midnight. Tap here to register →</span><span class="rc-shut">Existing member registration is closed. New members, tap here →</span></div>');h.onclick=()=>{location.hash='#join'}}}).catch(()=>{})})();
+const h=document.getElementById('homeReg');if(h){h.innerHTML=box('<div class="go2"><span class="rc-open">Registration is open again, only till 12 midnight tonight. Tap here to register →</span><span class="rc-shut">Existing member registration is closed. New members, tap here →</span></div>');h.onclick=()=>{location.hash='#join'}}}).catch(()=>{})})();
 
 (function(){const c=document.getElementById('psCity');if(!c)return;c.innerHTML=['Vijayawada','Hyderabad','Guntur'].map(x=>`<option>${x}</option>`).join('');
 document.getElementById('psForm').onsubmit=e=>{e.preventDefault();const g=i=>document.getElementById(i).value.trim();const errs=[];
@@ -1611,7 +1611,7 @@ const E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 document.querySelectorAll('.fidp').forEach(p=>{const q=p.querySelector('.fidq'),r=p.querySelector('.fidr');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<3){r.innerHTML=v?'<p class="note">Type at least 3 letters.</p>':'';return}
 load().then(l=>{const m=l.filter(x=>(x[1]+' '+x[0]+' '+(x[3]||'')).toLowerCase().includes(v)).slice(0,15);
-r.innerHTML=m.length?m.map(x=>`<div><b>${E(x[0])}</b><span>${E(x[1])} · ${E(x[2])}${x[3]?`<br><small style="opacity:.8">WhatsApp ends ••${E(x[3])}</small>`:''}</span></div>`).join(''):'<p class="note">No match. Registered after 28 Dec, or a new member awaiting approval? Your ID will be added soon. Otherwise message the founders on WhatsApp.</p>'})})})})();
+r.innerHTML=m.length?m.map(x=>`<div><b>${E(x[0])}</b><span>${E(x[1])} · ${E(x[2])}${x[3]?`<br><small style="opacity:.8">WhatsApp ends ••${E(x[3])}</small>`:''}</span></div>`).join(''):'<p class="note">No match. Registered on 29 Dec, or a new member awaiting approval? Your ID will be added soon. Otherwise message the founders on WhatsApp.</p>'})})})})();
 </script>
 </body>
 </html>
