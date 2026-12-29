@@ -1611,7 +1611,7 @@ const E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 document.querySelectorAll('.fidp').forEach(p=>{const q=p.querySelector('.fidq'),r=p.querySelector('.fidr');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<3){r.innerHTML=v?'<p class="note">Type at least 3 letters.</p>':'';return}
 load().then(l=>{const m=l.filter(x=>(x[1]+' '+x[0]+' '+(x[3]||'')).toLowerCase().includes(v)).slice(0,15);
-r.innerHTML=m.length?m.map(x=>`<div><b>${E(x[0])}</b><span>${E(x[1])} · ${E(x[2])}${x[3]?`<br><small style="opacity:.8">WhatsApp ends ••${E(x[3])}</small>`:''}</span></div>`).join(''):'<p class="note">No match. Registered on 29 Dec, or a new member awaiting approval? Your ID will be added soon. Otherwise message the founders on WhatsApp.</p>'})})})})();
+r.innerHTML=m.length?m.map(x=>`<div><b>${E(x[0])}</b><span>${E(x[1])} · ${E(x[2])}${x[3]?`<br><small style="opacity:.8">WhatsApp ends ••${E(x[3])}</small>`:''}</span></div>`).join(''):'<p class="note">No match. Just registered? Your ID will show here within about 1 hour. New members get their ID after the founders approve them. Otherwise message the founders on WhatsApp.</p>'})})})})();
 </script>
 </body>
 </html>
