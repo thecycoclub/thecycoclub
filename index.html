@@ -449,6 +449,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 .fcard2.fnd{border:2px solid #ffd36b;border-top:6px solid #ffd36b;box-shadow:0 0 26px rgba(255,211,107,.35)}.fndtag{display:inline-block;margin:0 auto 6px;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.12em;color:#1a1033;background:#ffd36b;border-radius:999px;padding:6px 12px}.fspot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0 6px;padding:18px;border-radius:20px;border:2px solid #ffd36b;background:linear-gradient(135deg,rgba(255,138,61,.16),rgba(176,124,255,.12));box-shadow:0 0 30px rgba(255,211,107,.25)}.fspot img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 48%;border:3px solid #ffd36b;flex:0 0 120px}.fspot h3{margin:4px 0 2px;font:800 24px Montserrat,sans-serif;color:#ffd36b}.fspot ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.fspot .fhl{justify-content:flex-start}
 </style>
 <style>body:not(.rclosed) .rc-shut,body.rclosed .rc-open{display:none!important}.sbtn.shut{background:rgba(255,255,255,.1)!important;color:#c9d0f5!important;border:1px solid rgba(255,255,255,.3);box-shadow:none!important;cursor:not-allowed}</style>
+<style>.paf{margin-top:16px}.paf input,.paf select{font-size:16px}#paPrev{display:block;max-height:180px;max-width:100%;border-radius:12px;margin-top:10px}#paPrev[hidden]{display:none}#paMsg.bad,#paPicMsg.bad{color:#ffcf4a;font-weight:600}#pa[hidden],#pgBtn[hidden]{display:none}#paDone .sbtn{margin:10px 6px 0}</style>
 </head>
 <body>
 <header class="bar">
@@ -625,9 +626,9 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 
 <!-- LEADERBOARD -->
 <section class="view band" id="v-leaderboard"><div class="in">
-  <h2 class="c">Monthly leaderboard</h2>
-  <p class="sub">City-wise rankings for the month, counted automatically from members' activity posts and updated every night. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
-  <div class="row"><select id="ldMonth" style="max-width:200px" aria-label="Month"></select><select id="ldCity" style="max-width:200px" aria-label="City"></select></div>
+  <h2 class="c">Leaderboard</h2>
+  <p class="sub">City-wise weekly and monthly rankings, counted automatically from members' activity posts. Most active days first; if tied, more minutes wins. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
+  <div class="row"><select id="ldView" style="max-width:200px" aria-label="Weekly or monthly"><option value="w">Weekly</option><option value="m">Monthly</option></select><select id="ldWeek" style="max-width:260px" aria-label="Week"></select><select id="ldMonth" hidden style="max-width:200px" aria-label="Month"></select><select id="ldCity" style="max-width:200px" aria-label="City"></select></div>
   <div class="panel"><h3>Check my report card</h3><form id="rcForm" class="row" style="margin-top:10px"><input id="rcId" placeholder="Your member ID, e.g. VJA-012" style="max-width:280px" autocomplete="off" aria-label="Member ID"><button class="pri" type="submit">Show</button><label class="check" style="width:100%;font-size:14px"><input type="checkbox" id="rcRem" checked> Remember my ID on this phone, so I get an alert when I fall behind</label></form><div id="rcOut"></div></div>
   <div id="ldBody"><p class="note" style="margin-top:16px">Loading the leaderboard…</p></div>
 </div></section>
@@ -639,29 +640,25 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
   <div id="psWrap">
   <div class="postgo">
     <div class="panel fidp" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name (or the last 4 digits of your WhatsApp number) to see your permanent Member ID. You'll need it to post activities from 1 January.</p><input class="fidq" placeholder="Your name or last 4 digits of WhatsApp" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
-    <div class="rulebox" role="note"><b>Post your activity on the same day.</b><span>One activity counts per day · minimum 20 minutes · photo proof is compulsory.</span></div>
-    <a class="sbtn go pgbtn" id="pgBtn" href="https://forms.gle/PmSK6XvqL2g3J3aA6" target="_blank" rel="noopener">Post Today's Activity</a>
+    <div class="rulebox" role="note"><b>Post today's or yesterday's activity.</b><span>One activity counts per day · minimum 20 minutes · photo proof is compulsory.</span></div>
+    <a class="sbtn go pgbtn" id="pgBtn" href="https://thecycoclub.in/#log" target="_blank" rel="noopener">Post Today's Activity</a>
     <div class="pgmsg" id="pgMsg" hidden role="status">🚀 <b>Activity posting starts on 1 January 2027.</b> Your posts will be accepted from that day. Until then, please complete your registration so your Member ID is ready.</div>
-    <p class="note">Opens the club's activity form. Sign in with your Google account to upload your photo.</p>
-    <h3 style="margin-top:22px">What you'll fill in</h3>
-    <ol class="steps"><li><b>Member ID</b>, like VJA-014, and your full name</li><li><b>Date</b> of the activity</li><li><b>Activity type</b>: cycling, running, walking, yoga, gym and more</li><li><b>Duration</b> in minutes (20 or more)</li><li><b>Photo proof</b>: a Strava screenshot works best (under 1 MB)</li></ol>
-    <p class="note">The leaderboard, Stars Of The Month and report cards are updated from these posts regularly by the club.</p>
-  </div>
-  <div hidden>
-  <div class="rulebox" role="note"><b>Members, please post today's or yesterday's activity.</b><span>Only 2 days of activity are accepted. Anything older will not be accepted.</span></div>
-  <form id="ps" class="grid postcard" novalidate>
-    <div><label for="psId">Member ID *</label><input id="psId" placeholder="e.g. VJA-012" autocomplete="off"></div>
-    <div><label for="psName">Your Name *</label><input id="psName" autocomplete="name"></div>
-    <div><label for="psDay">Date *</label><select id="psDay"></select></div>
-    <div><label for="psAct">Activity *</label><select id="psAct"></select></div>
-    <div><label for="psMin">Duration (Minutes) *</label><input id="psMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
-    <div><label for="psApp">Recorded On</label><select id="psApp"><option>Strava</option><option>Smartwatch</option><option>Other fitness app</option><option>Home workout</option></select></div>
-    <div class="full"><label for="psNote">Details (Distance, Place, Etc.)</label><input id="psNote" maxlength="120"></div>
-    <label class="check full"><input type="checkbox" id="psPhoto"> I will attach a picture as proof (compulsory)</label>
-    <p class="note full" id="psMsg" role="status"></p>
-    <div class="full row"><button class="pri" type="submit">Post Activity</button></div>
-  </form>
-  <ol class="steps"><li>Fill in your activity and tap <b>Post Activity</b>.</li><li>WhatsApp opens with your post ready. Choose your city's group.</li><li>Attach your picture proof and send.</li></ol>
+    <div class="pgmsg" id="paTest" hidden role="status">🧪 <b>Test mode.</b> Posts made now are only for testing. They won't count on the leaderboard.</div>
+    <form id="pa" class="grid paf" novalidate hidden>
+      <div><label for="paId">Member ID *</label><input id="paId" placeholder="e.g. VJA-012" autocomplete="off" autocapitalize="characters"></div>
+      <div><label for="paPh">Registered WhatsApp Number *</label><input id="paPh" type="tel" inputmode="numeric" placeholder="10 digits" autocomplete="tel-national"></div>
+      <p class="note full" id="paWho" style="margin:0"></p>
+      <div><label for="paDay">Date *</label><select id="paDay"></select></div>
+      <div><label for="paAct">Activity *</label><select id="paAct"></select></div>
+      <div><label for="paMin">Duration (Minutes) *</label><input id="paMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
+      <div><label for="paNote">Details (Distance, Place)</label><input id="paNote" maxlength="120" placeholder="Optional"></div>
+      <div class="full"><label for="paEv">Club Event Name, If You Attended One</label><input id="paEv" maxlength="80" placeholder="Optional"></div>
+      <div class="full"><label for="paPic">Photo Proof *</label><input id="paPic" type="file" accept="image/*"><p class="note" id="paPicMsg" style="margin:6px 0 0">A Strava screenshot or a photo of your activity. Any size is fine.</p><img id="paPrev" alt="Your photo proof" hidden></div>
+      <p class="note full" id="paMsg" role="status" style="margin:0"></p>
+      <div class="full row"><button class="sbtn go pgbtn" type="submit" id="paBtn" style="margin-top:0;border:0">Post Activity</button></div>
+    </form>
+    <div id="paDone" class="soonbox" hidden role="status"></div>
+    <p class="note" id="paFoot">No Gmail or password needed. This phone remembers your Member ID for next time.</p>
   </div>
   </div>
   <div hidden style="margin-top:40px">
@@ -1259,20 +1256,31 @@ function tally(docs,city){const t={},row=id=>t[id]||(t[id]={days:0,min:0,acts:{}
  const tot=docs.find(d=>d.city===city&&d.total);if(tot)for(const [id,n] of Object.entries(tot.t||{})){const r=row(id);r.days=Math.max(0,Math.min(31,+n||0));r.manual=true}
  const names=Object.fromEntries(roster[city]||[]);
  return Object.entries(t).filter(([,r])=>r.days>0).map(([id,r])=>({id,name:names[id]||id,...r})).sort((a,b)=>b.days-a.days||b.min-a.min||a.name.localeCompare(b.name))}
+/* weeks run Monday to Sunday; the first board covers 1 to 10 January 2027 */
+const addD=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10),W1='2027-01-01',W2='2027-01-11';
+function weekList(){const out=[[W1,'2027-01-10']],t=today();for(let a=W2;a<=t&&out.length<520;a=addD(a,7))out.push([a,addD(a,6)]);return out.reverse()}
+const weekName=([a,b])=>{const x=niceDate(a).split(' '),y=niceDate(b).split(' ');return x[1]===y[1]?`${x[0]}–${y[0]} ${y[1]} ${y[2]}`:`${x[0]} ${x[1]} – ${y[0]} ${y[1]} ${y[2]}`};
+const WEEKS=weekList(),isWk=()=>$('#ldView').value==='w',curW=()=>WEEKS[+$('#ldWeek').value]||WEEKS[0];let wkDocs=null;
+$('#ldWeek').innerHTML=WEEKS.map((w,i)=>{const t=today();return `<option value="${i}">${t>=w[0]&&t<=w[1]?'This week · ':i===1&&t<=WEEKS[0][1]&&t>=WEEKS[0][0]?'Last week · ':''}${weekName(w)}</option>`}).join('');
+async function loadWeek(){const w=curW();wkDocs=null;renderBoard();let d=[];try{for(const m of new Set([ym(w[0]),ym(w[1])]))d=d.concat(await monthDocs(m))}catch(e){}if(curW()!==w)return;wkDocs=d.filter(x=>!x.total&&x.date>=w[0]&&x.date<=w[1]);renderBoard()}
+const bDocs=()=>isWk()?wkDocs||[]:ldDocs;
+$('#ldView').onchange=()=>{const w=isWk();$('#ldWeek').hidden=!w;$('#ldMonth').hidden=w;w?loadWeek():renderBoard()};$('#ldWeek').onchange=loadWeek;
 function renderBoard(){const m=$('#ldMonth').value,cf=$('#ldCity').value;
+ if(!ONSITE){$('#ldBody').innerHTML='<p style="margin-top:16px"><a class="sbtn go" href="https://thecycoclub.in/#leaderboard" target="_blank" rel="noopener">See The Live Leaderboard</a></p>';return}
+ const wk=isWk(),goal=wk?3:12;if(wk&&STATS&&!wkDocs){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">Loading the leaderboard…</p>';return}
  if(!ready&&!STATS){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">Loading the leaderboard…</p>';return}
  if(!db&&!STATS){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">The leaderboard could not load. Please check your internet and refresh the page. Monthly leaderboard images are also shared in the WhatsApp groups.</p>';return}
- $('#ldBody').innerHTML=(STATS?`<p class="note" style="margin-top:12px">Updated every night from members' activity posts. Last update: ${esc(STATS.updated)}.</p>`:'')+CITIES.filter(c=>!cf||c.n===cf).map(c=>{const rows=tally(ldDocs,c.n),total=(roster[c.n]||[]).length,met=rows.filter(r=>r.days>=12).length,shown=ldShowAll[c.n]?rows:rows.slice(0,10);
-  return `<div class="pt" style="--k:${c.k}"><div class="pt-h"><img src="${c.img}" alt=""><h3>${c.n}</h3>${admin&&rows.length?`<button type="button" data-img="${c.n}" style="margin-left:auto">Share image</button>`:''}</div>
-  <div class="sum" style="margin-top:14px"><div style="--k:${c.k}"><b>${rows.length}</b><span>members active${total?' of '+total:''}</span></div><div style="--k:var(--g)"><b>${met}</b><span>reached 12 activities</span></div><div style="--k:var(--y)"><b>${rows[0]?rows[0].days:0}</b><span>highest count</span></div><div style="--k:var(--p)"><b>${rows.reduce((s,r)=>s+r.days,0)}</b><span>activities in total</span></div></div>
+ $('#ldBody').innerHTML=(STATS?`<p class="note" style="margin-top:12px">${loadErr?'The latest posts could not load. Please check your internet and refresh the page.':`Updated within a few minutes of each post.${STATS.updated?' Last update: '+esc(STATS.updated)+'.':''}`}</p>`:'')+CITIES.filter(c=>!cf||c.n===cf).map(c=>{const rows=tally(bDocs(),c.n),total=(roster[c.n]||[]).length,met=rows.filter(r=>r.days>=goal).length,shown=ldShowAll[c.n]?rows:rows.slice(0,10);
+  return `<div class="pt" style="--k:${c.k}"><div class="pt-h"><img src="${c.img}" alt=""><h3>${c.n}</h3>${rows.length?`<button type="button" data-img="${c.n}" style="margin-left:auto">Share image</button>`:''}</div>
+  <div class="sum" style="margin-top:14px"><div style="--k:${c.k}"><b>${rows.length}</b><span>members active${total?' of '+total:''}</span></div><div style="--k:var(--g)"><b>${met}</b><span>${wk?'active 3+ days':'reached 12 activities'}</span></div><div style="--k:var(--y)"><b>${rows[0]?rows[0].days:0}</b><span>highest count</span></div><div style="--k:var(--p)"><b>${rows.reduce((s,r)=>s+r.days,0)}</b><span>activities in total</span></div></div>
   ${rows.length?`<div class="pod">${rows.slice(0,3).map((r,i)=>`<div class="p${i+1}"><span class="md">${i+1}</span><b>${esc(r.name)}</b><small>${esc(r.id)}</small><em>${r.days} activities</em></div>`).join('')}</div>
-  <ol class="lbl">${shown.map((r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.name)}</b><small>${esc(r.id)}${r.min?' · '+r.min+' min':''}</small><div class="pb"><i style="width:${Math.min(100,r.days/12*100)}%"></i></div></div><span class="dy">${r.days}${r.days>=12?' ✓':''}</span></li>`).join('')}</ol>${rows.length>10?`<button type="button" data-all="${c.n}">${ldShowAll[c.n]?'Show top 10':'Show all '+rows.length}</button>`:''}`
-  :`<p class="note">No activities recorded for ${monthName(m)} yet.${m===START?' Daily activity tracking starts on 1 January 2027.':''}</p>`}</div>`}).join('')}
-function watchMonth(){if(STATS){const m=$('#ldMonth').value;ldDocs=monthCache[m]||[];renderBoard();monthDocs(m).then(d=>{if($('#ldMonth').value!==m)return;ldDocs=d;renderBoard();checkAlert();if(m===starM)renderStars()});return}if(!db)return;if(typeof ldUnsub==='function')ldUnsub();ldDocs=[];renderBoard();const m=$('#ldMonth').value;
+  <ol class="lbl">${shown.map((r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.name)}</b><small>${esc(r.id)}${r.min?' · '+r.min+' min':''}</small><div class="pb"><i style="width:${Math.min(100,r.days/(wk?7:12)*100)}%"></i></div></div><span class="dy">${r.days}${r.days>=goal?' ✓':''}</span></li>`).join('')}</ol>${rows.length>10?`<button type="button" data-all="${c.n}">${ldShowAll[c.n]?'Show top 10':'Show all '+rows.length}</button>`:''}`
+  :`<p class="note">No activities recorded for ${wk?weekName(curW()):monthName(m)} yet.${today()<LIVE?' Daily activity tracking starts on 1 January 2027.':''}</p>`}</div>`}).join('')}
+function watchMonth(){if(STATS){const m=$('#ldMonth').value;loadWeek();monthDocs(m).then(d=>{if($('#ldMonth').value!==m)return;ldDocs=d;renderBoard();checkAlert();if(m===starM)renderStars()});return}if(!db)return;if(typeof ldUnsub==='function')ldUnsub();ldDocs=[];renderBoard();const m=$('#ldMonth').value;
  ldUnsub=db.collection('pub/site/logs').where('month','==',m).onSnapshot(s=>{ldDocs=s.docs.map(d=>d.data());monthCache[m]=ldDocs;renderBoard();checkAlert();if(m===starM)renderStars()},()=>{})}
 $('#ldMonth').onchange=()=>{$('#rcOut').innerHTML='';watchMonth()};$('#ldCity').onchange=renderBoard;
 $('#ldBody').onclick=e=>{const a=e.target.closest('[data-all]'),im=e.target.closest('[data-img]');if(a){ldShowAll[a.dataset.all]=!ldShowAll[a.dataset.all];renderBoard()}if(im)boardImage(im.dataset.img)};
-async function monthDocs(m){if(monthCache[m])return monthCache[m];if(STATS){if(!STATS.months.includes(m))return monthCache[m]=[];try{const r=await fetch('stats/'+m+'.json',{cache:'no-store'});return monthCache[m]=r.ok?await r.json():[]}catch(e){return []}}const s=await db.collection('pub/site/logs').where('month','==',m).get();return monthCache[m]=s.docs.map(d=>d.data())}
+async function monthDocs(m){if(monthCache[m])return monthCache[m];if(STATS){if(!STATS.months.includes(m))return monthCache[m]=[];return monthCache[m]=(async()=>{for(let i=0;i<2;i++)try{const j=await(await fetch(POST_API+'?m='+m)).json();if(!j.ok)throw 0;STATS.updated=j.updated;loadErr=false;return j.docs}catch(e){}loadErr=true;delete monthCache[m];return []})()}const s=await db.collection('pub/site/logs').where('month','==',m).get();return monthCache[m]=s.docs.map(d=>d.data())}
 $('#rcForm').onsubmit=async e=>{e.preventDefault();const id=$('#rcId').value.trim().toUpperCase(),out=$('#rcOut');if(!db&&!STATS){out.innerHTML='<p class="note">Report cards could not load. Please refresh the page.</p>';return}
  const city=(CITIES.find(c=>id.startsWith(c.p+'-'))||{}).n,who=city&&(roster[city]||[]).find(r=>r[0]===id);if(!who){out.innerHTML='<p class="note">No member found with that ID. IDs look like VJA-012.</p>';return}
  try{if($('#rcRem').checked)localStorage.setItem('cyc-id',id);else localStorage.removeItem('cyc-id')}catch(e){}
@@ -1285,17 +1293,18 @@ $('#rcForm').onsubmit=async e=>{e.preventDefault();const id=$('#rcId').value.tri
   ${alertHtml(m,d)}${acts.length?`<div class="acts">${acts.map(([a,n])=>`<span>${esc(a)} · ${n}</span>`).join('')}</div>`:''}${mine&&mine.manual?'<p class="note">This month was entered as a monthly total by your data coordinator.</p>':''}</div>`;
   await addBadges(out.querySelector('.rc'),{id,name:who[1],city,m,y,mm,d,term,t0})}
  catch(err){out.innerHTML='<p class="note">Could not load the report card. Please try again.</p>'}};
-async function boardImage(city){const m=$('#ldMonth').value,rows=tally(ldDocs,city).slice(0,10),col=HEX[city]||'#e5531e';
+async function boardImage(city){const m=$('#ldMonth').value,rows=tally(bDocs(),city).slice(0,10),wk=isWk(),goal=wk?3:12,col=HEX[city]||'#e5531e';
  const logo=new Image();logo.src='img/logo.png';await new Promise(r=>{logo.onload=logo.onerror=r});
  const W=1080,lw=440,lh=logo.naturalWidth?lw*logo.naturalHeight/logo.naturalWidth:0,top=50+lh+40,H=top+150+rows.length*86+110;
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fffef1';g.fillRect(0,0,W,H);
- if(lh)g.drawImage(logo,(W-lw)/2,50,lw,lh);g.textAlign='center';g.fillStyle=col;g.font='700 52px Poppins, sans-serif';g.fillText(city+' · Leaderboard',W/2,top+30);
- g.fillStyle='#5f5d55';g.font='600 32px Poppins, sans-serif';g.fillText(monthName(m),W/2,top+82);
+ if(lh)g.drawImage(logo,(W-lw)/2,50,lw,lh);g.textAlign='center';g.fillStyle=col;g.font='700 52px Poppins, sans-serif';g.fillText(city+(wk?' · Weekly Top 10':' · Monthly Top 10'),W/2,top+30);
+ g.fillStyle='#5f5d55';g.font='600 32px Poppins, sans-serif';g.fillText(wk?weekName(curW()):monthName(m),W/2,top+82);
  rows.forEach((r,i)=>{const y=top+150+i*86;g.fillStyle=i%2?'#fffef1':'#f6f2de';g.fillRect(60,y-8,W-120,78);g.fillStyle=i<3?['#d99a12','#8a939d','#b8743f'][i]:col;g.beginPath();g.arc(112,y+31,26,0,7);g.fill();g.fillStyle='#fff';g.font='700 26px Poppins, sans-serif';g.textAlign='center';g.fillText(i+1,112,y+40);
-  g.textAlign='left';g.fillStyle='#1d1d1b';g.font='600 32px Poppins, sans-serif';g.fillText(r.name.length>28?r.name.slice(0,27)+'…':r.name,160,y+30);g.fillStyle='#5f5d55';g.font='400 22px Poppins, sans-serif';g.fillText(r.id,160,y+60);
-  g.textAlign='right';g.fillStyle=col;g.font='700 34px Poppins, sans-serif';g.fillText(r.days+(r.days>=12?' ✓':''),W-90,y+44)});
+  g.textAlign='left';g.fillStyle='#1d1d1b';g.font='600 32px Poppins, sans-serif';g.fillText(r.name.length>28?r.name.slice(0,27)+'…':r.name,160,y+30);g.fillStyle='#5f5d55';g.font='400 22px Poppins, sans-serif';g.fillText(r.id+(r.min?' · '+r.min+' min':''),160,y+60);
+  g.textAlign='right';g.fillStyle=col;g.font='700 34px Poppins, sans-serif';g.fillText(r.days+(r.days===1?' day':' days'),W-90,y+44)});
  g.textAlign='center';g.fillStyle='#5f5d55';g.font='600 24px Poppins, sans-serif';g.fillText('GET FIT STAY FIT · #20minsaday · #365dayschallenge',W/2,H-50);
- const url=cv.toDataURL('image/png');try{const dl=await window.claude?.use?.('downloads');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(dl&&blob){await dl.save({filename:`cyc-o-club-${city.toLowerCase()}-${m}.png`,data:blob});return}}catch(e){}
+ const url=cv.toDataURL('image/png');try{const dl=await window.claude?.use?.('downloads');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(dl&&blob){await dl.save({filename:`cyc-o-club-${city.toLowerCase()}-${wk?curW()[0]:m}.png`,data:blob});return}}catch(e){}
+ try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],`cyc-o-club-${city.toLowerCase()}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
  $('#lbImg').src=url;$('#lbImg').alt=city+' leaderboard';$('#lb').classList.add('on');toast('Long-press the image to save it')}
 /* activity log */
 const lgKey=(city,mode,date)=>prefix(city)+'-'+(mode==='total'?ym(date)+'-T':date);
@@ -1364,23 +1373,45 @@ $('#bhBtn').onclick=async()=>{const city=$('#lgCity').value,box=$('#bhList');box
 
 /* member activity posting (2-day rule), opens on LIVE */
 const LIVE='2027-01-01';
-function psGate(){const pre=today()<LIVE&&!admin;$('#psSoon').hidden=!pre;$('#psWrap').hidden=false;const pb=$('#pgBtn');if(pb){pb.onclick=e=>{if(today()<LIVE&&!admin){e.preventDefault();$('#pgMsg').hidden=false;$('#pgMsg').scrollIntoView({behavior:'smooth',block:'center'})}}}if(!pre)$('#pgMsg').hidden=true;if(pre){const d=Math.ceil((Date.parse(LIVE+'T00:00:00+05:30')-Date.now())/864e5);$('#psCd').textContent=d>1?d+' days to go':'Starting tomorrow!'}}
-psGate();
-function psDays(){const cur=$('#psDay').value;$('#psDay').innerHTML=[[today(),'Today'],[yday(),'Yesterday']].map(([d,l])=>`<option value="${d}"${d===cur?' selected':''}>${l} · ${niceDate(d)}</option>`).join('')}
-psDays();$('#psDay').onfocus=psDays;
-$('#psAct').innerHTML='<option value="">Select</option>'+ACTS.map(a=>`<option>${a}</option>`).join('');
-$('#psId').value=myId();
+const POST_API='https://script.google.com/macros/s/AKfycbwVnABIOu75CyQ_snAZayK7JMsPzo5wAIGyYloTyaCqkIt4u5nI39JK9N7O8Ln3UnNRQQ/exec',ONSITE=/(^|\.)thecycoclub\.in$|^localhost$|^127\./.test(location.hostname),TESTING=ONSITE&&/[?&]test=1/.test(location.search)&&today()<LIVE;
+function psGate(){const pre=today()<LIVE&&!TESTING&&!(admin&&!ONSITE),form=ONSITE&&!pre;$('#psSoon').hidden=!pre;$('#psWrap').hidden=false;$('#pa').hidden=!form||!$('#paDone').hidden;$('#pgBtn').hidden=form;$('#paFoot').hidden=!form;$('#paTest').hidden=!TESTING;
+ $('#pgBtn').onclick=e=>{if(pre){e.preventDefault();$('#pgMsg').hidden=false;$('#pgMsg').scrollIntoView({behavior:'smooth',block:'center'})}};if(!pre)$('#pgMsg').hidden=true;
+ if(pre){const d=Math.ceil((Date.parse(LIVE+'T00:00:00+05:30')-Date.now())/864e5);$('#psCd').textContent=d>1?d+' days to go':'Starting tomorrow!'}}
 const cityOfId=id=>(CITIES.find(c=>id.startsWith(c.p+'-'))||{}).n;
-function psFill(){const id=$('#psId').value.trim().toUpperCase(),c=cityOfId(id),who=c&&(roster[c]||[]).find(r=>r[0]===id);if(who&&!$('#psName').value.trim())$('#psName').value=who[1]}
-$('#psId').onchange=psFill;
-$('#ps').onsubmit=e=>{e.preventDefault();const msg=$('#psMsg'),id=$('#psId').value.trim().toUpperCase(),name=$('#psName').value.trim(),day=$('#psDay').value,act=$('#psAct').value,min=parseInt($('#psMin').value)||0,app=$('#psApp').value,note=$('#psNote').value.trim();
- if(![today(),yday()].includes(day)){psDays();msg.textContent='Only today and yesterday are accepted. Please choose the date again.';return}
- const errs=[];if(!/^(VJA|HYD|GNT)-\d{3,}$/.test(id))errs.push('a valid member ID such as VJA-012');if(!name)errs.push('your name');if(!act)errs.push('the activity');if(min<20)errs.push('a duration of at least 20 minutes');if(!$('#psPhoto').checked)errs.push('the picture-proof tick');
- if(errs.length){msg.textContent='Please add '+errs.join(', ')+'.';return}
- try{localStorage.setItem('cyc-id',id)}catch(err){}
- const txt=`*The Cyc 'O' Club · Activity Post*\nName: ${name}\nMember ID: ${id}\nCity: ${cityOfId(id)}\nDate: ${niceDate(day)}\nActivity: ${act}\nDuration: ${min} min\nRecorded on: ${app}${note?'\nDetails: '+note:''}\n#20minsaday #365dayschallenge`;
- window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
- msg.textContent='WhatsApp is opening. Choose your city group, attach your picture proof and send.'};
+function psFill(){const id=paIdVal(),c=cityOfId(id),who=c&&(roster[c]||[]).find(r=>r[0]===id);$('#paWho').textContent=who?'👋 '+who[1]+' · '+c:id.length>6&&rosterLoaded?'Member ID not found. Use the search above to find yours.':''}
+const paIdVal=()=>{const v=$('#paId').value.trim().toUpperCase().replace(/\s+/g,''),m=v.match(/^(VJA|HYD|GNT)-?(\d{1,5})$/);return m?m[1]+'-'+m[2].padStart(3,'0'):v};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){}return ''};
+function paDays(){const cur=$('#paDay').value,o=[[today(),'Today']];if(TESTING||yday()>=LIVE)o.push([yday(),'Yesterday']);$('#paDay').innerHTML=o.map(([d,l])=>`<option value="${d}"${d===cur?' selected':''}>${l} · ${niceDate(d)}</option>`).join('')}
+let paPhoto='',paBad=false,paJob=null,paPid='';const newPid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);paPid=newPid();
+paDays();$('#paDay').onfocus=paDays;document.addEventListener('visibilitychange',()=>{if(!document.hidden)paDays()});
+$('#paAct').innerHTML='<option value="">Select</option>'+ACTS.map(a=>`<option>${a}</option>`).join('');
+$('#paId').value=myId();$('#paPh').value=LS('cyc-ph');$('#paId').oninput=psFill;
+const paData=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function paShrink(f){const u=URL.createObjectURL(f);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);const d=cv.toDataURL('image/jpeg',.7);if(!/^data:image\/jpeg/.test(d)||d.length<500)throw 0;return d}finally{URL.revokeObjectURL(u)}}
+$('#paPic').onchange=()=>{const f=$('#paPic').files[0],m=$('#paPicMsg'),pv=$('#paPrev');paPhoto='';paBad=false;pv.hidden=true;m.className='note';if(!f){m.textContent='A Strava screenshot or a photo of your activity. Any size is fine.';paJob=null;return}
+ m.textContent='Preparing your photo…';const job=paJob=(async()=>{let d='';try{d=await paShrink(f)}catch(e){if(/^image\/(jpeg|png|webp|hei[cf])$/.test(f.type)&&f.size<5e6)try{d=await paData(f)}catch(x){}}
+  if(paJob!==job)return;paPhoto=d;paBad=!d;if(d){m.textContent='✅ Photo ready.';if(/^data:image\/(jpeg|png|webp)/.test(d)){pv.src=d;pv.hidden=false}}else{m.className='note bad';m.textContent="This phone couldn't read that photo. Take a screenshot of it and choose the screenshot, or post now and send the photo on WhatsApp."}})()};
+const waClub=t=>'https://wa.me/917801041633?text='+encodeURIComponent(t);
+async function paSend(b){let last;for(let i=0;i<3;i++){const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);try{const r=await fetch(POST_API,{method:'POST',body:JSON.stringify(b),signal:c.signal}),j=await r.json();if(!j.retry)return j;last=j}catch(e){last=null}finally{clearTimeout(t)}await new Promise(r=>setTimeout(r,1500*(i+1)))}return last}
+let paBusy=false;
+$('#pa').onsubmit=async e=>{e.preventDefault();if(paBusy)return;const msg=$('#paMsg'),say=(t,b)=>{msg.className='note full'+(b?' bad':'');msg.textContent=t},id=paIdVal(),ph=$('#paPh').value.replace(/\D/g,'').slice(-10),day=$('#paDay').value,act=$('#paAct').value,min=parseInt($('#paMin').value)||0;
+ if(!$('#paPic').files[0])paJob=null;
+ const errs=[];if(!/^(VJA|HYD|GNT)-\d{3,5}$/.test(id))errs.push('your Member ID, like VJA-012');if(ph.length!==10)errs.push('your 10-digit WhatsApp number');if(!act)errs.push('the activity');if(min<20||min>600)errs.push('a duration of 20 to 600 minutes');if(!$('#paPic').files[0])errs.push('your photo proof');
+ if(errs.length){say('Please add '+errs.join(', ')+'.',1);return}
+ if(![today(),yday()].includes(day)){paDays();say('The day has changed. Please check the date and post again.',1);return}
+ const btn=$('#paBtn');paBusy=true;btn.disabled=true;btn.textContent='Posting…';say('Please wait, sending your activity. Keep this page open.');
+ try{await paJob;const j=await paSend({id,phone:ph,date:day,act,min,note:$('#paNote').value.trim(),event:$('#paEv').value.trim(),photo:paPhoto,noPhoto:!paPhoto&&paBad,pid:paPid});
+  const txt=`*Activity Post*\nMember ID: ${id}\nDate: ${niceDate(day)}\nActivity: ${act}\nDuration: ${min} min`;
+  if(!j){msg.className='note full bad';msg.innerHTML=`Could not reach the club's system. Check your internet and tap Post Activity again. Still not working? <a href="${esc(waClub(txt+'\n(Posting did not work. Photo attached.)'))}" target="_blank" rel="noopener">Send it on WhatsApp</a>`;return}
+  if(!j.ok){say(j.msg||'Please try again.',1);return}
+  LS('cyc-id',id);LS('cyc-ph',ph);paPid=newPid();for(const k in monthCache)delete monthCache[k];
+  $('#paDone').innerHTML=`<div class="big" aria-hidden="true">${j.pending?'📷':'🎉'}</div><h3>${j.pending?'Saved. Photo Still Needed':'Activity Posted!'}</h3><p>${j.pending?`Your activity is saved, ${esc(j.name)}, but it counts only after we get your photo.`:`Well done, <b>${esc(j.name)}</b>! ${esc(act)}, ${min} minutes on ${niceDate(day)}.`}${j.test?'<br>This was a test post.':''}</p>${j.pending?`<a class="sbtn go" href="${esc(waClub(txt+'\nMy photo proof is attached.'))}" target="_blank" rel="noopener">Send Photo On WhatsApp</a>`:'<a class="sbtn go" href="#leaderboard">See Leaderboard</a>'}<button type="button" class="sbtn" id="paMore">Post Another Day</button>`;
+  $('#paDone').hidden=false;$('#pa').hidden=true;$('#paDone').scrollIntoView({behavior:'smooth',block:'center'});say('');
+  $('#paMore').onclick=()=>{$('#paDone').hidden=true;['#paMin','#paNote','#paEv','#paPic'].forEach(k=>$(k).value='');$('#paPic').onchange();paDays();psGate()};
+  if(!j.test&&STATS)watchMonth()
+ }finally{paBusy=false;btn.disabled=false;btn.textContent='Post Activity'}};
 
 /* hub features: stars, birthdays, badges, certificates, challenges, ladies club */
 const starM=curM<START?START:curM;
@@ -1564,9 +1595,10 @@ const FOUNDERS=[{name:'Nilesh Jain',role:'Founder',phone:'7801041633'},{name:'Pr
 function renderContact(){const card=(p,k)=>{const tel=digits(p.phone);return `<div class="ctc" style="--k:${k}"><b>${esc(p.name)}</b><small>${esc(p.role)}</small>${tel.length===10?`<div class="num">${tel.slice(0,5)} ${tel.slice(5)}</div><div class="lk"><a href="tel:+91${tel}">Call</a><a href="https://wa.me/91${tel}" target="_blank" rel="noopener">WhatsApp</a></div>`:'<div class="num note">Mobile number coming soon</div>'}</div>`};
  $('#ctList').innerHTML=`<h3 style="margin-top:26px">Founders · Vijayawada</h3><div class="ct">${FOUNDERS.map(p=>card(p,'#b0479c')).join('')}</div>`+COORD_CITIES.map(c=>`<h3 style="margin-top:26px">City Coordinators · ${esc(c.city)}</h3><div class="ct">${c.people.map(p=>card(p,HEX[c.city])).join('')}</div>`).join('')}
 
-/* activity stats (built nightly from the Activity Post form) */
-let STATS=null;
-fetch('stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.months))return;STATS=j;roster=j.roster||{};rosterLoaded=true;for(const k in monthCache)delete monthCache[k];watchMonth();renderStars();checkAlert();try{renderDir()}catch(e){}}).catch(()=>{});
+/* activity stats (live from the club's posting script) */
+let STATS=null,loadErr=false;
+if(ONSITE&&POST_API)fetch('memberids.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const months=[];for(let y=2027,m=1,k;(k=y+'-'+pad(m))<=curM&&months.length<240;){months.push(k);if(++m>12){m=1;y++}}
+ roster={};j.forEach(x=>{(roster[x[2]]=roster[x[2]]||[]).push([x[0],x[1]])});STATS={updated:'',months};rosterLoaded=true;psFill();watchMonth();renderStars();checkAlert();try{renderDir()}catch(e){}}).catch(()=>{});
 /* start */
 renderCoords();renderContact();renderUpcoming();if(today()>='2027-01-01')document.querySelectorAll('.soon27').forEach(el=>el.classList.remove('off'));resetForm();ptClear();evClear();renderSocial();renderPower();renderEvents();
 (async()=>{const timer=setTimeout(()=>status('Still connecting to the club database…'),10000);
