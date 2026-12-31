@@ -454,7 +454,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 .fcard2.fnd{border:2px solid #ffd36b;border-top:6px solid #ffd36b;box-shadow:0 0 26px rgba(255,211,107,.35)}.fndtag{display:inline-block;margin:0 auto 6px;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.12em;color:#1a1033;background:#ffd36b;border-radius:999px;padding:6px 12px}.fspot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0 6px;padding:18px;border-radius:20px;border:2px solid #ffd36b;background:linear-gradient(135deg,rgba(255,138,61,.16),rgba(176,124,255,.12));box-shadow:0 0 30px rgba(255,211,107,.25)}.fspot img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 48%;border:3px solid #ffd36b;flex:0 0 120px}.fspot h3{margin:4px 0 2px;font:800 24px Montserrat,sans-serif;color:#ffd36b}.fspot ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.fspot .fhl{justify-content:flex-start}
 </style>
 <style>body:not(.rclosed) .rc-shut,body.rclosed .rc-open{display:none!important}.sbtn.shut{background:rgba(255,255,255,.1)!important;color:#c9d0f5!important;border:1px solid rgba(255,255,255,.3);box-shadow:none!important;cursor:not-allowed}</style>
-<style>.paf{margin-top:16px}.paf input,.paf select{font-size:16px}#paPrev{display:block;max-height:180px;max-width:100%;border-radius:12px;margin-top:10px}#paPrev[hidden]{display:none}#paMsg.bad,#paPicMsg.bad{color:#ffcf4a;font-weight:600}#pa[hidden],#pgBtn[hidden]{display:none}#paDone .sbtn{margin:10px 6px 0}</style>
+<style>.paf{margin-top:16px}.paf input,.paf select{font-size:16px}#paPrev{display:block;max-height:180px;max-width:100%;border-radius:12px;margin-top:10px}#paPrev[hidden]{display:none}#paMsg.bad,#paPicMsg.bad{color:#ffcf4a;font-weight:600}#pa[hidden],#pgBtn[hidden],#paKmBox[hidden],#paEvBox[hidden]{display:none}#paDone .sbtn{margin:10px 6px 0}</style>
 </head>
 <body>
 <header class="bar">
@@ -657,8 +657,10 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
       <div><label for="paDay">Date *</label><select id="paDay"></select></div>
       <div><label for="paAct">Activity *</label><select id="paAct"></select></div>
       <div><label for="paMin">Duration (Minutes) *</label><input id="paMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
-      <div><label for="paNote">Details (Distance, Place)</label><input id="paNote" maxlength="120" placeholder="Optional"></div>
-      <div class="full"><label for="paEv">Club Event Name, If You Attended One</label><input id="paEv" maxlength="80" placeholder="Optional"></div>
+      <div id="paKmBox" hidden><label for="paKm">Distance In Km</label><input id="paKm" type="number" min="0.1" max="600" step="any" inputmode="decimal" placeholder="Optional, e.g. 5.2"></div>
+      <div><label for="paNote">Place Or Other Details</label><input id="paNote" maxlength="100" placeholder="Optional"></div>
+      <div><label for="paEvYn">Was This A Club Event? *</label><select id="paEvYn"><option value="">Select</option><option value="No">No</option><option value="Yes">Yes</option></select></div>
+      <div id="paEvBox" hidden><label for="paEv">Club Event Name *</label><input id="paEv" maxlength="80" placeholder="e.g. Friday Group Ride"></div>
       <div class="full"><label for="paPic">Photo Proof *</label><input id="paPic" type="file" accept="image/*"><p class="note" id="paPicMsg" style="margin:6px 0 0">A Strava screenshot or a photo of your activity. Any size is fine.</p><img id="paPrev" alt="Your photo proof" hidden></div>
       <p class="note full" id="paMsg" role="status" style="margin:0"></p>
       <div class="full row"><button class="sbtn go pgbtn" type="submit" id="paBtn" style="margin-top:0;border:0">Post Activity</button></div>
@@ -892,7 +894,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 <section class="view band" id="v-explore"><div class="in">
   <div class="famehero" style="background:linear-gradient(135deg,#ec4f1f,#b0479c)"><span class="kick2" style="color:#ffe3d6">THE CYC 'O' CLUB · SINCE 2019</span><h2 style="color:#fff">Club Rules</h2><p style="color:#fff">Every member of The Cyc 'O' Club follows these rules. Please read them carefully before you register.</p></div>
   <div class="mrule"><span class="spd" style="background:#ff3d5a">MEMBERSHIP RULE</span><h3>Stay active, or lose your membership</h3>
-   <ul><li><b>Target: 12 activities every month</b>, at least 20 minutes each, one counted per day.</li><li><b>Minimum 72 activities in every 6-month term</b> (January–June and July–December).</li><li><b>Attend at least 4 club events in every 6-month term.</b> Attendance is recorded when you post an event as your activity.</li><li><b>Members who complete fewer than 72 activities, or attend fewer than 4 events, in a term will lose their club membership.</b></li></ul>
+   <ul><li><b>Target: 12 activities every month</b>, at least 20 minutes each, one counted per day.</li><li><b>Minimum 72 activities in every 6-month term</b> (January–June and July–December).</li><li><b>Attend at least 4 club events in every 6-month term.</b> Attendance is recorded when you choose Yes for club event and write the event name in your activity post.</li><li><b>Members who complete fewer than 72 activities, or attend fewer than 4 events, in a term will lose their club membership.</b></li></ul>
    <p>This club is for people who show up. Stay consistent, post your activity every day, and keep your place in the family. 💪</p></div>
 
   <div hidden><div class="tiles">
@@ -1391,6 +1393,10 @@ function paDays(){const cur=$('#paDay').value,o=[[today(),'Today']];if(TESTING||
 let paPhoto='',paBad=false,paJob=null,paPid='';const newPid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);paPid=newPid();
 paDays();$('#paDay').onfocus=paDays;document.addEventListener('visibilitychange',()=>{if(!document.hidden)paDays()});
 $('#paAct').innerHTML='<option value="">Select</option>'+ACTS.map(a=>`<option>${a}</option>`).join('');
+/* distance shows only for these activities; event name only after Yes */
+const KM_ACTS=['Cycling','Running','Walking','Hiking / Trekking'];
+function paExtra(){const k=KM_ACTS.includes($('#paAct').value),y=$('#paEvYn').value==='Yes';$('#paKmBox').hidden=!k;if(!k)$('#paKm').value='';$('#paEvBox').hidden=!y;if(!y)$('#paEv').value=''}
+$('#paAct').onchange=$('#paEvYn').onchange=paExtra;
 $('#paId').value=myId();$('#paPh').value=LS('cyc-ph');$('#paId').oninput=psFill;
 const paData=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 async function paShrink(f){const u=URL.createObjectURL(f);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
@@ -1404,18 +1410,19 @@ async function paSend(b){let last;for(let i=0;i<3;i++){const c=new AbortControll
 let paBusy=false;
 $('#pa').onsubmit=async e=>{e.preventDefault();if(paBusy)return;const msg=$('#paMsg'),say=(t,b)=>{msg.className='note full'+(b?' bad':'');msg.textContent=t},id=paIdVal(),ph=$('#paPh').value.replace(/\D/g,'').slice(-10),day=$('#paDay').value,act=$('#paAct').value,min=parseInt($('#paMin').value)||0;
  if(!$('#paPic').files[0])paJob=null;
- const errs=[];if(!/^(VJA|HYD|GNT)-\d{3,5}$/.test(id))errs.push('your Member ID, like VJA-012');if(ph.length!==10)errs.push('your 10-digit WhatsApp number');if(!act)errs.push('the activity');if(min<20||min>600)errs.push('a duration of 20 to 600 minutes');if(!$('#paPic').files[0])errs.push('your photo proof');
+ const errs=[];if(!/^(VJA|HYD|GNT)-\d{3,5}$/.test(id))errs.push('your Member ID, like VJA-012');if(ph.length!==10)errs.push('your 10-digit WhatsApp number');if(!act)errs.push('the activity');if(min<20||min>600)errs.push('a duration of 20 to 600 minutes');const kmEl=$('#paKm'),km=Math.round(parseFloat(kmEl.value)*100)/100,evYn=$('#paEvYn').value,ev=$('#paEv').value.trim();
+ if(kmEl.validity.badInput||(kmEl.value&&!(km>0&&km<=600)))errs.push('a correct distance in km, or leave it empty');if(!evYn)errs.push('Yes or No for the club event');if(evYn==='Yes'&&!ev)errs.push('the club event name');if(!$('#paPic').files[0])errs.push('your photo proof');
  if(errs.length){say('Please add '+errs.join(', ')+'.',1);return}
  if(![today(),yday()].includes(day)){paDays();say('The day has changed. Please check the date and post again.',1);return}
  const btn=$('#paBtn');paBusy=true;btn.disabled=true;btn.textContent='Posting…';say('Please wait, sending your activity. Keep this page open.');
- try{await paJob;const j=await paSend({id,phone:ph,date:day,act,min,note:$('#paNote').value.trim(),event:$('#paEv').value.trim(),photo:paPhoto,noPhoto:!paPhoto&&paBad,pid:paPid});
+ try{await paJob;const j=await paSend({id,phone:ph,date:day,act,min,note:[km>0?km+' km':'',$('#paNote').value.trim()].filter(Boolean).join(' · '),event:evYn==='Yes'?ev:'',photo:paPhoto,noPhoto:!paPhoto&&paBad,pid:paPid});
   const txt=`*Activity Post*\nMember ID: ${id}\nDate: ${niceDate(day)}\nActivity: ${act}\nDuration: ${min} min`;
   if(!j){msg.className='note full bad';msg.innerHTML=`Could not reach the club's system. Check your internet and tap Post Activity again. Still not working? <a href="${esc(waClub(txt+'\n(Posting did not work. Photo attached.)'))}" target="_blank" rel="noopener">Send it on WhatsApp</a>`;return}
   if(!j.ok){say(j.msg||'Please try again.',1);return}
   LS('cyc-id',id);LS('cyc-ph',ph);paPid=newPid();for(const k in monthCache)delete monthCache[k];
   $('#paDone').innerHTML=`<div class="big" aria-hidden="true">${j.pending?'📷':'🎉'}</div><h3>${j.pending?'Saved. Photo Still Needed':'Activity Posted!'}</h3><p>${j.pending?`Your activity is saved, ${esc(j.name)}, but it counts only after we get your photo.`:`Well done, <b>${esc(j.name)}</b>! ${esc(act)}, ${min} minutes on ${niceDate(day)}.`}${j.test?'<br>This was a test post.':''}</p>${j.pending?`<a class="sbtn go" href="${esc(waClub(txt+'\nMy photo proof is attached.'))}" target="_blank" rel="noopener">Send Photo On WhatsApp</a>`:'<a class="sbtn go" href="#leaderboard">See Leaderboard</a>'}<button type="button" class="sbtn" id="paMore">Post Another Day</button>`;
   $('#paDone').hidden=false;$('#pa').hidden=true;$('#paDone').scrollIntoView({behavior:'smooth',block:'center'});say('');
-  $('#paMore').onclick=()=>{$('#paDone').hidden=true;['#paMin','#paNote','#paEv','#paPic'].forEach(k=>$(k).value='');$('#paPic').onchange();paDays();psGate()};
+  $('#paMore').onclick=()=>{$('#paDone').hidden=true;['#paMin','#paKm','#paNote','#paEvYn','#paEv','#paPic'].forEach(k=>$(k).value='');paExtra();$('#paPic').onchange();paDays();psGate()};
   if(!j.test&&STATS)watchMonth()
  }finally{paBusy=false;btn.disabled=false;btn.textContent='Post Activity'}};
 
