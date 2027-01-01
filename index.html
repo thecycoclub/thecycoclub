@@ -466,12 +466,30 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 </style>
 <style>body:not(.rclosed) .rc-shut,body.rclosed .rc-open{display:none!important}.sbtn.shut{background:rgba(255,255,255,.1)!important;color:#c9d0f5!important;border:1px solid rgba(255,255,255,.3);box-shadow:none!important;cursor:not-allowed}</style>
 <style>.paf{margin-top:16px}.paf input,.paf select{font-size:16px}#paPrev{display:block;max-height:180px;max-width:100%;border-radius:12px;margin-top:10px}#paPrev[hidden]{display:none}#paMsg.bad,#paPicMsg.bad{color:#ffcf4a;font-weight:600}#pa[hidden],#pgBtn[hidden],#paKmBox[hidden],#paEvBox[hidden]{display:none}#paDone .sbtn{margin:10px 6px 0}</style>
+<style>/* daily actions: post + leaderboard */
+.daily{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:20px auto 24px;text-align:left}
+.daily a{display:flex;flex-direction:column;gap:3px;min-height:128px;padding:16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#a21caf,#d6336c 60%,#c93a17)}
+.daily a.lb2{background:#f8b521;color:#1d1d1b}
+.daily svg,.dock svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.daily b{font:800 19px/1.2 Montserrat,sans-serif;margin-top:auto}.daily small{font-size:13.5px;line-height:1.35}
+#homeLb{max-width:1100px;margin:0 auto;padding:0 16px}#homeLb .panel{margin:0 0 14px}#homeLb .ldt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#homeLb .ldt button{flex:none}
+#homeLb ol{list-style:none;margin:0;padding:0}#homeLb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}#homeLb li>i{font:800 15px/32px Montserrat,sans-serif;width:32px;border-radius:50%;text-align:center;background:#f8b521;color:#1d1d1b}#homeLb li:nth-child(2)>i{background:#cfd6e6}#homeLb li:nth-child(3)>i{background:#dd9a63}#homeLb li small{display:block;color:var(--mute)}#homeLb li b{overflow-wrap:anywhere}#homeLb li em{font:800 16px Montserrat,sans-serif;white-space:nowrap}
+#homeLb .me{margin:12px 0 0;font-weight:600;color:#ffd36b}
+.dock{display:none}
+@media(max-width:900px){#nav .dk{display:none}
+.dock{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0a0f2c;border-top:1px solid #3a4694}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;color:#dbe1ff;font:700 12.5px Montserrat,sans-serif}.dock svg{width:24px;height:24px}
+.dock a.on{color:#ffd36b}.dock a.pst{padding:0 12px}.dock a.pst,.dock a.pst.on{flex-direction:row;gap:5px;font-size:14px;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#a21caf,#d6336c 60%,#c93a17)}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+body.typing .dock{display:none}}
+</style>
 </head>
 <body>
 <header class="bar">
   <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
-  <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#join">Register</a><a href="#explore">Rules</a><a href="#log">Post Activity</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#join">Register</a><a href="#explore">Rules</a><a class="dk" href="#leaderboard">Leaderboard</a><a class="dk" href="#log">Post Activity</a></nav>
 </header>
+<nav class="dock" id="dock" aria-label="Daily actions"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>Home</a><a class="pst" href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post Activity</a><a href="#leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></svg>Leaderboard</a></nav>
 <div class="drawer" id="drawer"><div class="scrim" data-close></div><div class="pane" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="ph2"><img src="img/logo-night.png" alt="The Cyc 'O' Club"><button type="button" data-close aria-label="Close menu">✕</button></div>
   <p class="mhead">EXPLORE THE CLUB</p>
@@ -503,6 +521,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
     <h1 style="position:absolute;left:-9999px">The Cyc 'O' Club</h1>
     <img class="logo" src="img/logo-night.png" alt="The Cyc 'O' Club: Get fit, stay fit">
     <div class="hubtag">CYC 'O' CLUB CONNECT</div>
+    <div class="daily"><a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Post Today's Activity</b><small id="dyPost">Today's or yesterday's</small></a><a class="lb2" href="#leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></svg><b>Leaderboard</b><small id="dyRank">See who is leading</small></a></div>
     <div class="tagw">
       <p class="tagl">A multi-activity fitness family of <b><span class="mc">400+</span> members</b></p>
       <p class="tagn">ACROSS THREE CITIES</p>
@@ -510,6 +529,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
     </div>
     <div style="height:clamp(24px,4vw,40px)"></div>
   </div>
+  <div id="homeLb"></div>
   <div id="homeBday"></div>
   <div id="homeFid" style="max-width:1100px;margin:0 auto;padding:0 16px"><div class="panel fidp fidhero"><h3>🆔 Member IDs are live! Find yours</h3><p class="note" style="margin:4px 0 8px">Type your name (or the last 4 digits of your WhatsApp number) to see your permanent Member ID. Use it for every activity post.</p><input class="fidq" placeholder="Your name or last 4 digits of WhatsApp" autocomplete="off" aria-label="Search your name for your Member ID"><div class="fidr" role="status"></div></div></div>
   <div style="max-width:1100px;margin:0 auto;padding:0 16px"><div class="panel hbg"><div><span class="cb bgSoon" style="--k:#d9431a" hidden>STARTS 1 JANUARY 2027</span><h3>Win a badge every month</h3><p class="note" style="margin:4px 0 14px">Do 12, 18 or 25 activities in a month for Bronze, Silver or Gold. Collect all 12 in the year for the year-end trophies.</p><a class="sbtn go" style="margin-top:0" href="#badges">See The Badges</a></div><div class="mbl" id="mblHome"></div></div></div><div id="homeReg"></div><div id="spot"></div>
@@ -645,11 +665,12 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 <!-- LEADERBOARD -->
 <section class="view band" id="v-leaderboard"><div class="in">
   <h2 class="c">Leaderboard</h2>
-  <p class="sub">Weekly and monthly rankings across all 3 cities, counted automatically from members' activity posts. Cycling, running and walking are ranked by km, other activities by time, and the activities board by number of activities. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
+  <p class="sub">Weekly and monthly rankings across all 3 cities.</p>
   <div class="ldt" id="ldTabs" role="group" aria-label="Choose a leaderboard"></div>
   <div class="row"><select id="ldView" style="max-width:200px" aria-label="Weekly or monthly"><option value="w">Weekly</option><option value="m">Monthly</option></select><select id="ldWeek" style="max-width:260px" aria-label="Week"></select><select id="ldMonth" hidden style="max-width:200px" aria-label="Month"></select><select id="ldCity" style="max-width:200px" aria-label="City"></select></div>
-  <div class="panel"><h3>Check my report card</h3><form id="rcForm" class="row" style="margin-top:10px"><input id="rcId" placeholder="Your member ID, e.g. VJA-012" style="max-width:280px" autocomplete="off" aria-label="Member ID"><button class="pri" type="submit">Show</button><label class="check" style="width:100%;font-size:14px"><input type="checkbox" id="rcRem" checked> Remember my ID on this phone, so I get an alert when I fall behind</label></form><div id="rcOut"></div></div>
   <div id="ldBody"><p class="note" style="margin-top:16px">Loading the leaderboard…</p></div>
+  <div class="panel"><h3>Check my report card</h3><form id="rcForm" class="row" style="margin-top:10px"><input id="rcId" placeholder="Your member ID, e.g. VJA-012" style="max-width:280px" autocomplete="off" aria-label="Member ID"><button class="pri" type="submit">Show</button><label class="check" style="width:100%;font-size:14px"><input type="checkbox" id="rcRem" checked> Remember my ID on this phone, so I get an alert when I fall behind</label></form><div id="rcOut"></div></div>
+  <p class="note" style="margin-top:16px"><b>How it works:</b> Counted automatically from members' activity posts. Cycling, running and walking are ranked by km, other activities by time, and the activities board by number of activities. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
 </div></section>
 
 <!-- ACTIVITY LOG (data coordinators) -->
@@ -658,7 +679,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
   <div id="psSoon" class="soonbox" hidden><div class="big" aria-hidden="true">🚀</div><span class="cb">COMING SOON</span><h3>Activity Logging Starts 1 January 2027</h3><p>Posting your daily activity opens on <b>1 January 2027</b>. Until then, please complete your registration so your Member ID is ready.</p><p class="cd" id="psCd"></p><a class="sbtn go" href="#join">Join The Club</a></div>
   <div id="psWrap">
   <div class="postgo">
-    <div class="panel fidp" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name (or the last 4 digits of your WhatsApp number) to see your permanent Member ID. You need it to post your activities.</p><input class="fidq" placeholder="Your name or last 4 digits of WhatsApp" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
+    <div class="panel fidp" id="paFind" style="--k:var(--y)"><h3>🔎 Find your Member ID</h3><p class="note" style="margin:4px 0 8px">Type your name (or the last 4 digits of your WhatsApp number) to see your permanent Member ID. You need it to post your activities.</p><input class="fidq" placeholder="Your name or last 4 digits of WhatsApp" autocomplete="off" aria-label="Search your name"><div class="fidr" role="status"></div></div>
     <div class="rulebox" role="note"><b>Post today's or yesterday's activity.</b><span>One activity counts per day · minimum 20 minutes · photo proof is compulsory.</span></div>
     <a class="sbtn go pgbtn" id="pgBtn" href="https://thecycoclub.in/#log" target="_blank" rel="noopener">Post Today's Activity</a>
     <div class="pgmsg" id="pgMsg" hidden role="status">🚀 <b>Activity posting starts on 1 January 2027.</b> Your posts will be accepted from that day. Until then, please complete your registration so your Member ID is ready.</div>
@@ -667,6 +688,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
       <div><label for="paId">Member ID *</label><input id="paId" placeholder="e.g. VJA-012" autocomplete="off" autocapitalize="characters"></div>
       <div><label for="paPh">Registered WhatsApp Number *</label><input id="paPh" type="tel" inputmode="numeric" placeholder="10 digits" autocomplete="tel-national"></div>
       <p class="note full" id="paWho" style="margin:0"></p>
+      <button type="button" class="full" id="paOther" hidden>Posting for someone else? Find their ID</button>
       <div><label for="paDay">Date *</label><select id="paDay"></select></div>
       <div><label for="paAct">Activity *</label><select id="paAct"></select></div>
       <div><label for="paMin">Duration (Minutes) *</label><input id="paMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
@@ -1116,8 +1138,10 @@ function route(){let h=location.hash.slice(1);if(h==='existing')h='join';if(!VIE
  if(v==='private'){const lg=h==='log';$('#privT').textContent=lg?'Activity log':'Members only';$('#privS').textContent=lg?'The activity log is for the club team only.':'Member records are visible only to the club owner and invited editors.'}
  document.body.dataset.page=h==='guntur'?'guntur':v;
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',(s.dataset.v?'v-'+s.dataset.v:s.id)==='v-'+v));
- document.querySelectorAll('#nav a,#mlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))}
+ document.querySelectorAll('#nav a,#mlinks a,#dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+/* the bottom bar steps aside while a member is typing */
+{const typ=()=>document.body.classList.toggle('typing',!!document.activeElement&&document.activeElement.matches('input:not([type=checkbox]):not([type=file]),textarea'));addEventListener('focusin',typ);addEventListener('focusout',()=>setTimeout(typ,120))}
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h;scrollTo(0,0)};
 
 /* image helper */
@@ -1272,7 +1296,7 @@ $('#ldView').onchange=()=>{const w=isWk();$('#ldWeek').hidden=!w;$('#ldMonth').h
 const BOARDS=[['all','Activities','Number Of Activities'],['c','Cycling','Cycling · Km'],['r','Running','Running · Km'],['w','Walking','Walking · Km'],['o','Other Activities','Other Activities · Time']],KM_IX={c:0,r:1,w:2};
 let ldB='all',KMS={};const curB=()=>BOARDS.find(b=>b[0]===ldB);
 /* km comes with each post from the posting script; km.json covers posts until the script sends it */
-if(ONSITE)fetch('km.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){KMS=j;renderBoard()}}).catch(()=>{});
+if(ONSITE)fetch('km.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){KMS=j;renderBoard();homeBoard().catch(()=>{})}}).catch(()=>{});
 const kmOf=(d,id,v)=>{const k=+(v.length>2?v[2]:(KMS[d.date]||{})[id]);return k>0&&k<=600?k:0};
 const fmtT=m=>{const h=Math.floor(m/60),x=Math.round(m%60);return h?h+' h'+(x?' '+x+' min':''):x+' min'};
 const fmtV=v=>ldB==='all'?v+(v===1?' activity':' activities'):ldB==='o'?fmtT(v):(Math.round(v*100)/100)+' km';
@@ -1446,7 +1470,7 @@ $('#pa').onsubmit=async e=>{e.preventDefault();if(paBusy)return;const msg=$('#pa
   $('#paDone').innerHTML=`<div class="big" aria-hidden="true">${j.pending?'📷':'🎉'}</div><h3>${j.pending?'Saved. Photo Still Needed':'Activity Posted!'}</h3><p>${j.pending?`Your activity is saved, ${esc(j.name)}, but it counts only after we get your photo.`:`Well done, <b>${esc(j.name)}</b>! ${esc(act)}, ${min} minutes on ${niceDate(day)}.`}${j.test?'<br>This was a test post.':''}</p>${j.pending?`<a class="sbtn go" href="${esc(waClub(txt+'\nMy photo proof is attached.'))}" target="_blank" rel="noopener">Send Photo On WhatsApp</a>`:'<a class="sbtn go" href="#leaderboard">See Leaderboard</a>'}<button type="button" class="sbtn" id="paMore">Post Another Day</button>`;
   $('#paDone').hidden=false;$('#pa').hidden=true;$('#paDone').scrollIntoView({behavior:'smooth',block:'center'});say('');
   $('#paMore').onclick=()=>{$('#paDone').hidden=true;['#paMin','#paKm','#paNote','#paEvYn','#paEv','#paPic'].forEach(k=>$(k).value='');paExtra();$('#paPic').onchange();paDays();psGate()};
-  if(!j.test&&STATS)watchMonth()
+  if(!j.test&&STATS){watchMonth();homeBoard().catch(()=>{})}
  }finally{paBusy=false;btn.disabled=false;btn.textContent='Post Activity'}};
 
 /* hub features: stars, birthdays, badges, certificates, challenges, ladies club */
@@ -1662,10 +1686,28 @@ const FOUNDERS=[{name:'Nilesh Jain',role:'Founder',phone:'7801041633'},{name:'Pr
 function renderContact(){const card=(p,k)=>{const tel=digits(p.phone);return `<div class="ctc" style="--k:${k}"><b>${esc(p.name)}</b><small>${esc(p.role)}</small>${tel.length===10?`<div class="num">${tel.slice(0,5)} ${tel.slice(5)}</div><div class="lk"><a href="tel:+91${tel}">Call</a><a href="https://wa.me/91${tel}" target="_blank" rel="noopener">WhatsApp</a></div>`:'<div class="num note">Mobile number coming soon</div>'}</div>`};
  $('#ctList').innerHTML=`<h3 style="margin-top:26px">Founders · Vijayawada</h3><div class="ct">${FOUNDERS.map(p=>card(p,'#b0479c')).join('')}</div>`+COORD_CITIES.map(c=>`<h3 style="margin-top:26px">City Coordinators · ${esc(c.city)}</h3><div class="ct">${c.people.map(p=>card(p,HEX[c.city])).join('')}</div>`).join('')}
 
+/* home: this week's top 3, and the member's own status */
+let hmB='all',hmAt=0;
+async function homeBoard(){if(!STATS)return;const w=WEEKS[0];let d=[];for(const m of new Set([ym(w[0]),ym(w[1])]))d=d.concat(await monthDocs(m));
+ const box=$('#homeLb');if(loadErr){if(!box.innerHTML)$('#dyRank').textContent='See who is leading';return}
+ hmAt=Date.now();d=d.filter(x=>!x.total&&x.date>=w[0]&&x.date<=w[1]);
+ const keep=ldB,id=myId(),c=id&&cityOfId(id),sc=box.querySelector('.ldt')?.scrollLeft||0;
+ const all=b=>{ldB=b;return CITIES.flatMap(x=>boardRows(d,x.n)).sort(byV).filter(r=>r.v>0)};
+ try{const act=all('all'),mine=act.findIndex(r=>r.id===id);
+  if(c){$('#dyPost').textContent=d.some(x=>x.city===c&&x.date===today()&&(x.e||{})[id])?"✅ Today's activity is posted":"Not posted yet today";
+   $('#dyRank').textContent=mine>=0?`You have ${act[mine].days} ${act[mine].days===1?'activity':'activities'} this week`:'See who is leading'}
+  const rows=all(hmB),me=rows.findIndex(r=>r.id===id);
+  box.innerHTML=`<div class="panel"><h3>🏆 Top 3 This Week</h3><p class="note" style="margin:4px 0 0">${weekName(w)} · All 3 cities</p><div class="ldt" role="group" aria-label="Choose a leaderboard">${BOARDS.map(b=>`<button type="button" data-h="${b[0]}" aria-pressed="${b[0]===hmB}">${b[1]}</button>`).join('')}</div>${rows.length?`<ol>${rows.slice(0,3).map((r,i)=>`<li><i>${i+1}</i><div><b>${esc(r.name)}</b><small>${esc(r.city)}</small></div><em>${fmtV(r.v)}</em></li>`).join('')}</ol>`:'<p class="note">No posts here yet this week. Be the first!</p>'}${me>=0?`<p class="me">You are #${me+1} of ${rows.length} · ${fmtV(rows[me].v)}</p>`:''}<a class="sbtn go" href="#leaderboard">See Full Leaderboard</a></div>`;
+  box.querySelector('.ldt').scrollLeft=sc}finally{ldB=keep}}
+$('#homeLb').onclick=e=>{const b=e.target.closest('[data-h]');if(b){hmB=b.dataset.h;homeBoard()}else if(e.target.closest('.sbtn')){ldB=hmB;ldShowAll={};renderBoard()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hmAt&&Date.now()-hmAt>3e5){delete monthCache[curM];homeBoard()}});
+/* a phone that has posted before goes straight to the form */
+if(ONSITE&&myId()&&LS('cyc-ph')&&today()>=LIVE){$('#paFind').hidden=true;$('#paOther').hidden=false;$('#paOther').onclick=()=>{$('#paFind').hidden=false;$('#paOther').hidden=true;$('#paId').value=$('#paPh').value='';psFill();$('#paFind').scrollIntoView({block:'center'})}}
+
 /* activity stats (live from the club's posting script) */
 let STATS=null,loadErr=false;
 if(ONSITE&&POST_API)fetch('memberids.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const months=[];for(let y=2027,m=1,k;(k=y+'-'+pad(m))<=curM&&months.length<240;){months.push(k);if(++m>12){m=1;y++}}
- roster={};j.forEach(x=>{(roster[x[2]]=roster[x[2]]||[]).push([x[0],x[1]])});STATS={updated:'',months};rosterLoaded=true;psFill();watchMonth();renderStars();checkAlert();try{renderDir()}catch(e){}}).catch(()=>{});
+ roster={};j.forEach(x=>{(roster[x[2]]=roster[x[2]]||[]).push([x[0],x[1]])});STATS={updated:'',months};rosterLoaded=true;psFill();watchMonth();homeBoard().catch(()=>{});renderStars();checkAlert();try{renderDir()}catch(e){}}).catch(()=>{});
 /* start */
 renderCoords();renderContact();renderUpcoming();if(today()>='2027-01-01')document.querySelectorAll('.soon27').forEach(el=>el.classList.remove('off'));resetForm();ptClear();evClear();renderSocial();renderPower();renderEvents();
 (async()=>{const timer=setTimeout(()=>status('Still connecting to the club database…'),10000);
