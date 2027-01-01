@@ -207,6 +207,9 @@ body.admin .pubOnly{display:none}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:86vh;border-radius:10px}
 .lb button{position:absolute;top:12px;right:12px;background:#fff;color:#1d1d1b}
 /* leaderboard + activity log */
+.ldt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}.ldt[hidden]{display:none}.ldt button{min-height:44px}.ldt button[aria-pressed=true]{background:#f8b521;border-color:#f8b521;color:#1d1d1b}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.cmp b{display:block;font-size:22px;line-height:1.25}.cmp small{display:block;color:var(--mute);font-size:13px}.cmp .pb{height:10px;border-radius:5px;margin:6px 0}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}}
 .pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
 .pod div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
 .pod .p1{border:2px solid var(--y)}
@@ -633,7 +636,8 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
 <!-- LEADERBOARD -->
 <section class="view band" id="v-leaderboard"><div class="in">
   <h2 class="c">Leaderboard</h2>
-  <p class="sub">City-wise weekly and monthly rankings, counted automatically from members' activity posts. Most active days first; if tied, more minutes wins. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
+  <p class="sub">Weekly and monthly rankings across all 3 cities, counted automatically from members' activity posts. Cycling, running and walking are ranked by km, other activities by time, and the activities board by number of activities. One activity counts per day (at least 20 minutes). Target: 12 a month and 72 in each six-month term.</p>
+  <div class="ldt" id="ldTabs" role="group" aria-label="Choose a leaderboard"></div>
   <div class="row"><select id="ldView" style="max-width:200px" aria-label="Weekly or monthly"><option value="w">Weekly</option><option value="m">Monthly</option></select><select id="ldWeek" style="max-width:260px" aria-label="Week"></select><select id="ldMonth" hidden style="max-width:200px" aria-label="Month"></select><select id="ldCity" style="max-width:200px" aria-label="City"></select></div>
   <div class="panel"><h3>Check my report card</h3><form id="rcForm" class="row" style="margin-top:10px"><input id="rcId" placeholder="Your member ID, e.g. VJA-012" style="max-width:280px" autocomplete="off" aria-label="Member ID"><button class="pri" type="submit">Show</button><label class="check" style="width:100%;font-size:14px"><input type="checkbox" id="rcRem" checked> Remember my ID on this phone, so I get an alert when I fall behind</label></form><div id="rcOut"></div></div>
   <div id="ldBody"><p class="note" style="margin-top:16px">Loading the leaderboard…</p></div>
@@ -657,7 +661,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
       <div><label for="paDay">Date *</label><select id="paDay"></select></div>
       <div><label for="paAct">Activity *</label><select id="paAct"></select></div>
       <div><label for="paMin">Duration (Minutes) *</label><input id="paMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
-      <div id="paKmBox" hidden><label for="paKm">Distance In Km</label><input id="paKm" type="number" min="0.1" max="600" step="any" inputmode="decimal" placeholder="Optional, e.g. 5.2"></div>
+      <div id="paKmBox" hidden><label for="paKm">Distance In Km</label><input id="paKm" type="number" min="0.1" max="600" step="any" inputmode="decimal" placeholder="e.g. 5.2, for the km leaderboard"></div>
       <div><label for="paNote">Place Or Other Details</label><input id="paNote" maxlength="100" placeholder="Optional"></div>
       <div><label for="paEvYn">Was This A Club Event? *</label><select id="paEvYn"><option value="">Select</option><option value="No">No</option><option value="Yes">Yes</option></select></div>
       <div id="paEvBox" hidden><label for="paEv">Club Event Name *</label><input id="paEv" maxlength="80" placeholder="e.g. Friday Group Ride"></div>
@@ -1228,6 +1232,7 @@ $('#iMem').onchange=async e=>{const f=e.target.files[0],msg=$('#iMsg');if(!f)ret
  msg.textContent=`Imported ${n} members, skipped ${skip} (missing name, invalid mobile or already registered). Imported members still need a photo and consent tick: open each one to complete it.`;e.target.value=''};
 
 /* leaderboard + activity log: daily logs and monthly totals in pub/site/logs, public name list in pub/site/roster */
+const ONSITE=/(^|\.)thecycoclub\.in$|^localhost$|^127\./.test(location.hostname);
 const LOGS='pub/site/logs/',START='2027-01',curM=today().slice(0,7);
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ym=d=>String(d).slice(0,7);
@@ -1254,17 +1259,45 @@ $('#ldWeek').innerHTML=WEEKS.map((w,i)=>{const t=today();return `<option value="
 async function loadWeek(){const w=curW();wkDocs=null;renderBoard();let d=[];try{for(const m of new Set([ym(w[0]),ym(w[1])]))d=d.concat(await monthDocs(m))}catch(e){}if(curW()!==w)return;wkDocs=d.filter(x=>!x.total&&x.date>=w[0]&&x.date<=w[1]);renderBoard()}
 const bDocs=()=>isWk()?wkDocs||[]:ldDocs;
 $('#ldView').onchange=()=>{const w=isWk();$('#ldWeek').hidden=!w;$('#ldMonth').hidden=w;w?loadWeek():renderBoard()};$('#ldWeek').onchange=loadWeek;
-function renderBoard(){const m=$('#ldMonth').value,cf=$('#ldCity').value;
+/* five boards: number of activities, km for cycling, running and walking, time for everything else */
+const BOARDS=[['all','Activities','Number Of Activities'],['c','Cycling','Cycling · Km'],['r','Running','Running · Km'],['w','Walking','Walking · Km'],['o','Other Activities','Other Activities · Time']],KM_IX={c:0,r:1,w:2};
+let ldB='all',KMS={};const curB=()=>BOARDS.find(b=>b[0]===ldB);
+/* km comes with each post from the posting script; km.json covers posts until the script sends it */
+if(ONSITE)fetch('km.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){KMS=j;renderBoard()}}).catch(()=>{});
+const kmOf=(d,id,v)=>{const k=+(v.length>2?v[2]:(KMS[d.date]||{})[id]);return k>0&&k<=600?k:0};
+const fmtT=m=>{const h=Math.floor(m/60),x=Math.round(m%60);return h?h+' h'+(x?' '+x+' min':''):x+' min'};
+const fmtV=v=>ldB==='all'?v+(v===1?' activity':' activities'):ldB==='o'?fmtT(v):(Math.round(v*100)/100)+' km';
+function boardRows(docs,city){const val=r=>ldB==='all'?r.days:ldB==='o'?r.min:r.km;
+ if(ldB==='all')return tally(docs,city).map(r=>({...r,city,v:r.days}));
+ const t={},names=Object.fromEntries(roster[city]||[]);
+ docs.filter(d=>d.city===city&&!d.total).forEach(d=>{for(const [id,v] of Object.entries(d.e||{})){if(!Array.isArray(v))continue;const min=+v[1]||0;if(min&&min<20)continue;
+  if(ldB==='o'?v[0]<3:v[0]!==KM_IX[ldB])continue;const r=t[id]||(t[id]={id,name:names[id]||id,city,days:0,min:0,km:0});r.days++;r.min+=min;r.km+=kmOf(d,id,v)}});
+ return Object.values(t).map(r=>({...r,v:val(r)})).sort(byV)}
+const byV=(a,b)=>b.v-a.v||b.days-a.days||b.min-a.min||a.name.localeCompare(b.name);
+const cityRows=c=>c?boardRows(bDocs(),c):CITIES.flatMap(x=>boardRows(bDocs(),x.n)).sort(byV);
+const rowSub=r=>ldB==='all'?(r.min?fmtT(r.min):''):r.days+(r.days===1?' activity':' activities')+(ldB==='o'?'':' · '+fmtT(r.min));
+$('#ldTabs').hidden=!ONSITE;
+$('#ldTabs').onclick=e=>{const b=e.target.closest('[data-b]');if(b){ldB=b.dataset.b;ldShowAll={};renderBoard()}};
+function renderBoard(){const m=$('#ldMonth').value,cf=$('#ldCity').value,say=t=>{$('#ldBody').innerHTML=`<p class="note" style="margin-top:16px">${t}</p>`};
+ $('#ldTabs').innerHTML=BOARDS.map(b=>`<button type="button" data-b="${b[0]}" aria-pressed="${b[0]===ldB}">${b[1]}</button>`).join('');
  if(!ONSITE){$('#ldBody').innerHTML='<p style="margin-top:16px"><a class="sbtn go" href="https://thecycoclub.in/#leaderboard" target="_blank" rel="noopener">See The Live Leaderboard</a></p>';return}
- const wk=isWk(),goal=wk?3:12;if(wk&&STATS&&!wkDocs){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">Loading the leaderboard…</p>';return}
- if(!ready&&!STATS){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">Loading the leaderboard…</p>';return}
- if(!db&&!STATS){$('#ldBody').innerHTML='<p class="note" style="margin-top:16px">The leaderboard could not load. Please check your internet and refresh the page. Monthly leaderboard images are also shared in the WhatsApp groups.</p>';return}
- $('#ldBody').innerHTML=(STATS?`<p class="note" style="margin-top:12px">${loadErr?'The latest posts could not load. Please check your internet and refresh the page.':`Updated within a few minutes of each post.${STATS.updated?' Last update: '+esc(STATS.updated)+'.':''}`}</p>`:'')+CITIES.filter(c=>!cf||c.n===cf).map(c=>{const rows=tally(bDocs(),c.n),total=(roster[c.n]||[]).length,met=rows.filter(r=>r.days>=goal).length,shown=ldShowAll[c.n]?rows:rows.slice(0,10);
-  return `<div class="pt" style="--k:${c.k}"><div class="pt-h"><img src="${c.img}" alt=""><h3>${c.n}</h3>${rows.length?`<button type="button" data-img="${c.n}" style="margin-left:auto">Share image</button>`:''}</div>
-  <div class="sum" style="margin-top:14px"><div style="--k:${c.k}"><b>${rows.length}</b><span>members active${total?' of '+total:''}</span></div><div style="--k:var(--g)"><b>${met}</b><span>${wk?'active 3+ days':'reached 12 activities'}</span></div><div style="--k:var(--y)"><b>${rows[0]?rows[0].days:0}</b><span>highest count</span></div><div style="--k:var(--p)"><b>${rows.reduce((s,r)=>s+r.days,0)}</b><span>activities in total</span></div></div>
-  ${rows.length?`<div class="pod">${rows.slice(0,3).map((r,i)=>`<div class="p${i+1}"><span class="md">${i+1}</span><b>${esc(r.name)}</b><small>${esc(r.id)}</small><em>${r.days} activities</em></div>`).join('')}</div>
-  <ol class="lbl">${shown.map((r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.name)}</b><small>${esc(r.id)}${r.min?' · '+r.min+' min':''}</small><div class="pb"><i style="width:${Math.min(100,r.days/(wk?7:12)*100)}%"></i></div></div><span class="dy">${r.days}${r.days>=goal?' ✓':''}</span></li>`).join('')}</ol>${rows.length>10?`<button type="button" data-all="${c.n}">${ldShowAll[c.n]?'Show top 10':'Show all '+rows.length}</button>`:''}`
-  :`<p class="note">No activities recorded for ${wk?weekName(curW()):monthName(m)} yet.${today()<LIVE?' Daily activity tracking starts on 1 January 2027.':''}</p>`}</div>`}).join('')}
+ const wk=isWk(),goal=wk?3:12,all=ldB==='all',kmB=ldB in KM_IX;
+ if((wk&&STATS&&!wkDocs)||(!ready&&!STATS))return say('Loading the leaderboard…');
+ if(!db&&!STATS)return say('The leaderboard could not load. Please check your internet and refresh the page. Monthly leaderboard images are also shared in the WhatsApp groups.');
+ const per=wk?weekName(curW()):monthName(m),sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+ const section=(key,title,k,img)=>{const got=cityRows(key),rows=got.filter(r=>r.v>0),no=got.length-rows.length,total=key?(roster[key]||[]).length:0,top=rows[0]?rows[0].v:0,shown=ldShowAll[key]?rows:rows.slice(0,10),tag=r=>esc(r.id)+(key?'':' · '+esc(r.city));
+  const tiles=[[got.length,all?'members active'+(total?' of '+total:''):'members took part',k]].concat(all?[[rows.filter(r=>r.days>=goal).length,wk?'active 3+ days':'reached 12 activities','var(--g)'],[top,'highest count','var(--y)'],[sum(rows,'days'),'activities in total','var(--p)']]:[[fmtV(sum(rows,'v')),'in total','var(--g)'],[fmtV(top),'highest','var(--y)'],[sum(got,'days'),'activities','var(--p)']]);
+  return `<div class="pt" style="--k:${k}"><div class="pt-h">${img?`<img src="${img}" alt="">`:''}<h3>${title}</h3>${rows.length?`<button type="button" data-img="${key}" style="margin-left:auto">Share image</button>`:''}</div>
+  ${got.length?`<div class="sum" style="margin-top:14px">${tiles.map(t=>`<div style="--k:${t[2]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>`:''}
+  ${rows.length?`<div class="pod">${rows.slice(0,3).map((r,i)=>`<div class="p${i+1}"><span class="md">${i+1}</span><b>${esc(r.name)}</b><small>${tag(r)}</small><em>${fmtV(r.v)}</em></div>`).join('')}</div>
+  <ol class="lbl">${shown.map((r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.name)}</b><small>${[tag(r),rowSub(r)].filter(Boolean).join(' · ')}</small><div class="pb"><i style="width:${Math.min(100,all?r.days/(wk?7:12)*100:r.v/top*100)}%"></i></div></div><span class="dy">${all?r.days+(r.days>=goal?' ✓':''):fmtV(r.v)}</span></li>`).join('')}</ol>${rows.length>10?`<button type="button" data-all="${key}">${ldShowAll[key]?'Show top 10':'Show all '+rows.length}</button>`:''}`:''}
+  ${kmB&&no?`<p class="note">${no} ${no===1?'member is':'members are'} not ranked here because the km ${no===1?'is':'are'} not recorded yet.</p>`:''}
+  ${got.length?'':`<p class="note">No ${all?'activities':curB()[1].toLowerCase()} recorded for ${per} yet.${today()<LIVE?' Daily activity tracking starts on 1 January 2027.':''}</p>`}</div>`};
+ const cs=CITIES.map(c=>{const g=cityRows(c.n);const rs=g.filter(r=>r.v>0);return {c,n:rs.length,t:sum(rs,'v')}}),mx=Math.max(...cs.map(x=>x.t));
+ const avg=x=>all?fmtV(Math.round(x.t/x.n*10)/10):ldB==='o'?fmtT(Math.round(x.t/x.n)):fmtV(x.t/x.n);
+ $('#ldBody').innerHTML=(STATS?`<p class="note" style="margin-top:12px">${loadErr?'The latest posts could not load. Please check your internet and refresh the page.':`Updated within a few minutes of each post.${STATS.updated?' Last update: '+esc(STATS.updated)+'.':''}`}</p>`:'')
+  +(mx?`<div class="panel"><h3>${curB()[2]} · 3 Cities Compared</h3><div class="cmp">${cs.map(x=>`<div><span>${x.c.n}</span><b>${fmtV(x.t)}</b><div class="pb" style="--k:${HEX[x.c.n]}"><i style="width:${x.t/mx*100}%"></i></div><small>${x.n?`${x.n} ${x.n===1?'member':'members'} · average ${avg(x)} each`:'No entries yet'}</small></div>`).join('')}</div></div>`:'')
+  +(cf?'':section('','All 3 Cities','var(--p)',''))+CITIES.filter(c=>!cf||c.n===cf).map(c=>section(c.n,c.n,c.k,c.img)).join('')}
 function watchMonth(){if(STATS){const m=$('#ldMonth').value;loadWeek();monthDocs(m).then(d=>{if($('#ldMonth').value!==m)return;ldDocs=d;renderBoard();checkAlert();if(m===starM)renderStars()});return}if(!db)return;if(typeof ldUnsub==='function')ldUnsub();ldDocs=[];renderBoard();const m=$('#ldMonth').value;
  ldUnsub=db.collection('pub/site/logs').where('month','==',m).onSnapshot(s=>{ldDocs=s.docs.map(d=>d.data());monthCache[m]=ldDocs;renderBoard();checkAlert();if(m===starM)renderStars()},()=>{})}
 $('#ldMonth').onchange=()=>{$('#rcOut').innerHTML='';watchMonth()};$('#ldCity').onchange=renderBoard;
@@ -1282,19 +1315,19 @@ $('#rcForm').onsubmit=async e=>{e.preventDefault();const id=$('#rcId').value.tri
   ${alertHtml(m,d)}${acts.length?`<div class="acts">${acts.map(([a,n])=>`<span>${esc(a)} · ${n}</span>`).join('')}</div>`:''}${mine&&mine.manual?'<p class="note">This month was entered as a monthly total by your data coordinator.</p>':''}</div>`;
   await addBadges(out.querySelector('.rc'),{id,name:who[1],city,m,y,mm,d,term,t0})}
  catch(err){out.innerHTML='<p class="note">Could not load the report card. Please try again.</p>'}};
-async function boardImage(city){const m=$('#ldMonth').value,rows=tally(bDocs(),city).slice(0,10),wk=isWk(),goal=wk?3:12,col=HEX[city]||'#e5531e';
+async function boardImage(city){const m=$('#ldMonth').value,rows=cityRows(city).filter(r=>r.v>0).slice(0,10),wk=isWk(),col=HEX[city]||'#5452a5',fn=`cyc-o-club-${(city||'all-cities').toLowerCase()}-${curB()[1].toLowerCase().replace(/\W+/g,'-')}-${wk?curW()[0]:m}.png`;
  const logo=new Image();logo.src='img/logo.png';await new Promise(r=>{logo.onload=logo.onerror=r});
  const W=1080,lw=440,lh=logo.naturalWidth?lw*logo.naturalHeight/logo.naturalWidth:0,top=50+lh+40,H=top+150+rows.length*86+110;
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fffef1';g.fillRect(0,0,W,H);
- if(lh)g.drawImage(logo,(W-lw)/2,50,lw,lh);g.textAlign='center';g.fillStyle=col;g.font='700 52px Poppins, sans-serif';g.fillText(city+(wk?' · Weekly Top 10':' · Monthly Top 10'),W/2,top+30);
- g.fillStyle='#5f5d55';g.font='600 32px Poppins, sans-serif';g.fillText(wk?weekName(curW()):monthName(m),W/2,top+82);
+ if(lh)g.drawImage(logo,(W-lw)/2,50,lw,lh);g.textAlign='center';g.fillStyle=col;g.font='700 52px Poppins, sans-serif';g.fillText((city||'All 3 Cities')+' · '+curB()[1],W/2,top+30);
+ g.fillStyle='#5f5d55';g.font='600 32px Poppins, sans-serif';g.fillText((wk?'Weekly Top 10 · '+weekName(curW()):'Monthly Top 10 · '+monthName(m)),W/2,top+82);
  rows.forEach((r,i)=>{const y=top+150+i*86;g.fillStyle=i%2?'#fffef1':'#f6f2de';g.fillRect(60,y-8,W-120,78);g.fillStyle=i<3?['#d99a12','#8a939d','#b8743f'][i]:col;g.beginPath();g.arc(112,y+31,26,0,7);g.fill();g.fillStyle='#fff';g.font='700 26px Poppins, sans-serif';g.textAlign='center';g.fillText(i+1,112,y+40);
-  g.textAlign='left';g.fillStyle='#1d1d1b';g.font='600 32px Poppins, sans-serif';g.fillText(r.name.length>28?r.name.slice(0,27)+'…':r.name,160,y+30);g.fillStyle='#5f5d55';g.font='400 22px Poppins, sans-serif';g.fillText(r.id+(r.min?' · '+r.min+' min':''),160,y+60);
-  g.textAlign='right';g.fillStyle=col;g.font='700 34px Poppins, sans-serif';g.fillText(r.days+(r.days===1?' day':' days'),W-90,y+44)});
+  g.textAlign='left';g.fillStyle='#1d1d1b';g.font='600 32px Poppins, sans-serif';g.fillText(r.name.length>28?r.name.slice(0,27)+'…':r.name,160,y+30);g.fillStyle='#5f5d55';g.font='400 22px Poppins, sans-serif';g.fillText([r.id,city?'':r.city,rowSub(r)].filter(Boolean).join(' · '),160,y+60);
+  g.textAlign='right';g.fillStyle=col;g.font='700 34px Poppins, sans-serif';g.fillText(fmtV(r.v),W-90,y+44)});
  g.textAlign='center';g.fillStyle='#5f5d55';g.font='600 24px Poppins, sans-serif';g.fillText('GET FIT STAY FIT · #20minsaday · #365dayschallenge',W/2,H-50);
- const url=cv.toDataURL('image/png');try{const dl=await window.claude?.use?.('downloads');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(dl&&blob){await dl.save({filename:`cyc-o-club-${city.toLowerCase()}-${wk?curW()[0]:m}.png`,data:blob});return}}catch(e){}
- try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],`cyc-o-club-${city.toLowerCase()}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
- $('#lbImg').src=url;$('#lbImg').alt=city+' leaderboard';$('#lb').classList.add('on');toast('Long-press the image to save it')}
+ const url=cv.toDataURL('image/png');try{const dl=await window.claude?.use?.('downloads');const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(dl&&blob){await dl.save({filename:fn,data:blob});return}}catch(e){}
+ try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('#lbImg').src=url;$('#lbImg').alt=(city||'All cities')+' '+curB()[1]+' leaderboard';$('#lb').classList.add('on');toast('Long-press the image to save it')}
 /* activity log */
 const lgKey=(city,mode,date)=>prefix(city)+'-'+(mode==='total'?ym(date)+'-T':date);
 async function lgLoad(){if(!admin||!db)return;const city=$('#lgCity').value,mode=$('#lgMode').value,date=$('#lgDate').value;if(!date)return;
@@ -1362,7 +1395,7 @@ $('#bhBtn').onclick=async()=>{const city=$('#lgCity').value,box=$('#bhList');box
 
 /* member activity posting (2-day rule), opens on LIVE */
 const LIVE='2027-01-01';
-const POST_API='https://script.google.com/macros/s/AKfycbwVnABIOu75CyQ_snAZayK7JMsPzo5wAIGyYloTyaCqkIt4u5nI39JK9N7O8Ln3UnNRQQ/exec',ONSITE=/(^|\.)thecycoclub\.in$|^localhost$|^127\./.test(location.hostname),TESTING=ONSITE&&/[?&]test=1/.test(location.search)&&today()<LIVE;
+const POST_API='https://script.google.com/macros/s/AKfycbwVnABIOu75CyQ_snAZayK7JMsPzo5wAIGyYloTyaCqkIt4u5nI39JK9N7O8Ln3UnNRQQ/exec',TESTING=ONSITE&&/[?&]test=1/.test(location.search)&&today()<LIVE;
 function psGate(){const pre=today()<LIVE&&!TESTING&&!(admin&&!ONSITE),form=ONSITE&&!pre;$('#psSoon').hidden=!pre;$('#psWrap').hidden=false;$('#pa').hidden=!form||!$('#paDone').hidden;$('#pgBtn').hidden=form;$('#paFoot').hidden=!form;$('#paTest').hidden=!TESTING;
  $('#pgBtn').onclick=e=>{if(pre){e.preventDefault();$('#pgMsg').hidden=false;$('#pgMsg').scrollIntoView({behavior:'smooth',block:'center'})}};if(!pre)$('#pgMsg').hidden=true;
  if(pre){const d=Math.ceil((Date.parse(LIVE+'T00:00:00+05:30')-Date.now())/864e5);$('#psCd').textContent=d>1?d+' days to go':'Starting tomorrow!'}}
