@@ -602,7 +602,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
     <div class="gl">
       <div><h3>Eligible activities</h3><p style="margin:6px 0 0">Cycling, running, walking, Zumba, dance fitness, yoga, gym, badminton, box cricket, hiking, and other fitness activities approved by the Club.</p></div>
       <div><h3>Not counted</h3><p style="margin:6px 0 0">Meditation, breathing exercises, swimming for leisure, jacuzzi and terrace cricket. Box cricket is permitted.</p></div>
-      <div><h3>Every activity post must include</h3><ul><li>Member name and allotted ID number</li><li>Activity type, date and duration</li><li>Picture proof (compulsory)</li></ul><p class="note">Record on Strava (preferred), any fitness app or a smartwatch. Home workouts need a clear description.</p></div>
+      <div><h3>Every activity post must include</h3><ul><li>Member name and allotted ID number</li><li>Activity type, date and duration</li><li>Distance in km for cycling, running and walking</li><li>Picture proof (compulsory)</li></ul><p class="note">Record on Strava (preferred), any fitness app or a smartwatch. Home workouts need a clear description.</p></div>
       <div><h3>Posting rules</h3><ul><li>Post on the same day. Late posts are not accepted.</li><li>Incomplete posts or posts without proper picture proof are rejected.</li><li>Yoga, gym, badminton and home workouts need clear picture proof.</li><li>At least one group event every month, plus fitness challenges twice a year.</li></ul></div>
     </div>
   </div></div>
@@ -661,7 +661,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
       <div><label for="paDay">Date *</label><select id="paDay"></select></div>
       <div><label for="paAct">Activity *</label><select id="paAct"></select></div>
       <div><label for="paMin">Duration (Minutes) *</label><input id="paMin" type="number" min="20" max="600" inputmode="numeric" placeholder="Minimum 20"></div>
-      <div id="paKmBox" hidden><label for="paKm">Distance In Km</label><input id="paKm" type="number" min="0.1" max="600" step="any" inputmode="decimal" placeholder="e.g. 5.2, for the km leaderboard"></div>
+      <div id="paKmBox" hidden><label for="paKm" id="paKmL">Distance In Km *</label><input id="paKm" type="number" min="0.1" max="600" step="any" inputmode="decimal" placeholder="e.g. 5.2, for the km leaderboard"></div>
       <div><label for="paNote">Place Or Other Details</label><input id="paNote" maxlength="100" placeholder="Optional"></div>
       <div><label for="paEvYn">Was This A Club Event? *</label><select id="paEvYn"><option value="">Select</option><option value="No">No</option><option value="Yes">Yes</option></select></div>
       <div id="paEvBox" hidden><label for="paEv">Club Event Name *</label><input id="paEv" maxlength="80" placeholder="e.g. Friday Group Ride"></div>
@@ -897,7 +897,7 @@ input,select,textarea{background:#0f1640!important;color:#f3f5ff!important;borde
   </div>
   <p class="warn" style="margin-top:4px">Members who don't complete 72 activities in six months will be removed from the Club.</p>
   <div class="gl" style="margin-top:14px">
-    <div class="rulecard"><h3>Posting Your Activity</h3><ul><li>Post today's or yesterday's activity only. Older activities are not accepted.</li><li>Include your name, Member ID, activity, date and duration.</li><li>Picture proof is compulsory.</li><li>Record on Strava (preferred), any fitness app or a smartwatch.</li></ul></div>
+    <div class="rulecard"><h3>Posting Your Activity</h3><ul><li>Post today's or yesterday's activity only. Older activities are not accepted.</li><li>Include your name, Member ID, activity, date and duration. Distance in km is compulsory for cycling, running and walking.</li><li>Picture proof is compulsory.</li><li>Record on Strava (preferred), any fitness app or a smartwatch.</li></ul></div>
     <div class="rulecard"><h3>What Counts</h3><ul><li><b>Counted:</b> cycling, running, walking, Zumba, dance fitness, yoga, gym, badminton, box cricket, hiking and other approved activities.</li><li><b>Not counted:</b> meditation, breathing exercises, leisure swimming, jacuzzi and terrace cricket.</li><li>Yoga, gym, badminton and home workouts need clear picture proof.</li></ul></div>
   </div>
 
@@ -1408,8 +1408,8 @@ let paPhoto='',paBad=false,paJob=null,paPid='';const newPid=()=>Date.now().toStr
 paDays();$('#paDay').onfocus=paDays;document.addEventListener('visibilitychange',()=>{if(!document.hidden)paDays()});
 $('#paAct').innerHTML='<option value="">Select</option>'+ACTS.map(a=>`<option>${a}</option>`).join('');
 /* distance shows only for these activities; event name only after Yes */
-const KM_ACTS=['Cycling','Running','Walking','Hiking / Trekking'];
-function paExtra(){const k=KM_ACTS.includes($('#paAct').value),y=$('#paEvYn').value==='Yes';$('#paKmBox').hidden=!k;if(!k)$('#paKm').value='';$('#paEvBox').hidden=!y;if(!y)$('#paEv').value=''}
+const KM_ACTS=['Cycling','Running','Walking','Hiking / Trekking'],kmMust=a=>KM_ACTS.indexOf(a)>-1&&a!=='Hiking / Trekking';
+function paExtra(){const k=KM_ACTS.includes($('#paAct').value),y=$('#paEvYn').value==='Yes';$('#paKmBox').hidden=!k;const q=kmMust($('#paAct').value);$('#paKmL').textContent='Distance In Km'+(q?' *':'');$('#paKm').placeholder=q?'e.g. 5.2':'Optional, e.g. 5.2';if(!k)$('#paKm').value='';$('#paEvBox').hidden=!y;if(!y)$('#paEv').value=''}
 $('#paAct').onchange=$('#paEvYn').onchange=paExtra;
 $('#paId').value=myId();$('#paPh').value=LS('cyc-ph');$('#paId').oninput=psFill;
 const paData=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
@@ -1425,7 +1425,7 @@ let paBusy=false;
 $('#pa').onsubmit=async e=>{e.preventDefault();if(paBusy)return;const msg=$('#paMsg'),say=(t,b)=>{msg.className='note full'+(b?' bad':'');msg.textContent=t},id=paIdVal(),ph=$('#paPh').value.replace(/\D/g,'').slice(-10),day=$('#paDay').value,act=$('#paAct').value,min=parseInt($('#paMin').value)||0;
  if(!$('#paPic').files[0])paJob=null;
  const errs=[];if(!/^(VJA|HYD|GNT)-\d{3,5}$/.test(id))errs.push('your Member ID, like VJA-012');if(ph.length!==10)errs.push('your 10-digit WhatsApp number');if(!act)errs.push('the activity');if(min<20||min>600)errs.push('a duration of 20 to 600 minutes');const kmEl=$('#paKm'),km=Math.round(parseFloat(kmEl.value)*100)/100,evYn=$('#paEvYn').value,ev=$('#paEv').value.trim();
- if(kmEl.validity.badInput||(kmEl.value&&!(km>0&&km<=600)))errs.push('a correct distance in km, or leave it empty');if(!evYn)errs.push('Yes or No for the club event');if(evYn==='Yes'&&!ev)errs.push('the club event name');if(!$('#paPic').files[0])errs.push('your photo proof');
+ if(kmEl.validity.badInput||(kmEl.value&&!(km>0&&km<=600)))errs.push('a correct distance in km');else if(kmMust(act)&&!kmEl.value)errs.push('the distance in km');if(!evYn)errs.push('Yes or No for the club event');if(evYn==='Yes'&&!ev)errs.push('the club event name');if(!$('#paPic').files[0])errs.push('your photo proof');
  if(errs.length){say('Please add '+errs.join(', ')+'.',1);return}
  if(![today(),yday()].includes(day)){paDays();say('The day has changed. Please check the date and post again.',1);return}
  const btn=$('#paBtn');paBusy=true;btn.disabled=true;btn.textContent='Posting…';say('Please wait, sending your activity. Keep this page open.');
