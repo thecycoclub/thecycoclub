@@ -1,4 +1,4 @@
-import json,re,sys,datetime as d
+import json,re,sys,os,datetime as d
 # usage: python3 cyco_update.py existing.json new.json memberids.json outdir
 E,N,M,O=sys.argv[1:5]
 ev=json.load(open(E))['values'];nv=json.load(open(N))['values'];site=json.load(open(M))
@@ -12,7 +12,7 @@ for src,vals,idc,ch in (('E',ev,21,14),('N',nv,16,12)):
     for k,r in enumerate(vals[1:],2):
         if not any(str(x).strip() for x in r):continue
         c=next((C[x] for x in C if x in g(r,3).lower()),None)
-        rows.append(dict(src=src,row=k,city=c,name=nice(g(r,4)),fa=norm(g(r,5)),ph=re.sub(r'\D','',g(r,8))[-10:],id=g(r,idc).upper(),yes=g(r,ch).lower().startswith('yes'),appr=g(r,15).lower() if src=='N' else '',kind=g(r,2).lower() if src=='E' else ''))
+        rows.append(dict(src=src,row=k,city=c,name=nice(g(r,4)),fa=norm(g(r,5)),ph=re.sub(r'\D','',g(r,8))[-10:],id=g(r,idc).upper(),dob=g(r,7),yes=g(r,ch).lower().startswith('yes'),appr=g(r,15).lower() if src=='N' else '',kind=g(r,2).lower() if src=='E' else ''))
 used={x[0] for x in site}|{r['id'] for r in rows if r['id']}
 byph={r['ph']:r['id'] for r in rows if r['id']}
 byname={(r['city'],norm(r['name']),r['fa']):r['id'] for r in rows if r['id']}
@@ -41,6 +41,18 @@ for r in rows:
 now=d.datetime.now(d.timezone(d.timedelta(hours=5.5)))
 mk=lambda v,f:{'total':len(v),'cities':{c:v.count(c) for c in('Vijayawada','Hyderabad','Guntur')},'updated':now.strftime(f)}
 reg=mk([c for c,_ in u.values()],'%Y-%m-%d %H:%M');ch=mk([c for c,y in u.values() if y],'%Y-%m-%d')
+# birthdays.json: day and month only (never the year), for this month and the next 10 days.
+# A birth year of 2015 or later is a form-filling mistake, so that member is left out until it is corrected.
+days={(now+d.timedelta(k)).strftime('%m-%d') for k in range(11)}|{now.strftime('%m-')+f'{k:02d}' for k in range(1,32)}
+pf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'bday_photos.json');pics=json.load(open(pf)) if os.path.exists(pf) else {}
+info={x[0]:x for x in site};bd={};baddob=[]
+for r in rows:
+    m=re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})',r['dob'])
+    if r['id'] not in info:continue
+    if not m or int(m[3])>=2015 or not(1<=int(m[1])<=12 and 1<=int(m[2])<=31):baddob.append(r['id']);continue
+    md=f'{int(m[1]):02d}-{int(m[2]):02d}'
+    if md in days:x=info[r['id']];bd[x[0]]=[x[0],x[1],x[2],md]+([pics[x[0]]] if x[0] in pics else [])
+bdays=sorted(bd.values(),key=lambda x:(x[3],x[0]))
 w=lambda f,x,**k:json.dump(x,open(f'{O}/{f}','w'),ensure_ascii=False,**k)
-w('memberids.json',site,separators=(',',':'));w('reg.json',reg);w('ch365.json',ch);w('writes.json',writes)
-print(json.dumps({'reg':reg,'ch365':ch,'new_ids':new,'skipped':skipped,'writes':writes,'ids_on_site':len(site)},ensure_ascii=False,indent=1))
+w('memberids.json',site,separators=(',',':'));w('birthdays.json',bdays,separators=(',',':'));w('reg.json',reg);w('ch365.json',ch);w('writes.json',writes)
+print(json.dumps({'reg':reg,'ch365':ch,'new_ids':new,'skipped':skipped,'writes':writes,'ids_on_site':len(site),'birthdays_listed':len(bdays),'birth_date_to_correct':sorted(set(baddob))},ensure_ascii=False,indent=1))
